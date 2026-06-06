@@ -61,14 +61,9 @@ function formatAlbum(item: AlbumSearchRow) {
 
 function normalizeDurationToSeconds(length?: number | string | null) {
     if (length == null) return null;
-
     const parsed = Number(length);
     if (!Number.isFinite(parsed) || parsed < 0) return null;
-
-    if (parsed >= 10000) {
-        return Math.round(parsed / 1000);
-    }
-
+    if (parsed >= 10000) return Math.round(parsed / 1000);
     return Math.round(parsed);
 }
 
@@ -480,81 +475,94 @@ export default function RecoApp() {
 
     const isDark = theme === "dark";
 
+    const mutedTextClass = isDark ? "text-[#cbbdaf]" : "text-[#74685d]";
+    const subtleTextClass = isDark ? "text-[#a69688]" : "text-[#908379]";
+
     const shellClass = isDark
-        ? "min-h-screen bg-neutral-950 text-neutral-100"
-        : "min-h-screen bg-stone-50 text-stone-900";
+        ? "min-h-screen bg-[#191715] text-[#f5ede3] selection:bg-[#b8653c] selection:text-white"
+        : "min-h-screen bg-[#f6f0e7] text-[#2f2925] selection:bg-[#b8653c] selection:text-white";
 
     const heroClass = isDark
-        ? "mb-4 rounded-[24px] border border-neutral-800 bg-neutral-900/95 p-5 shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
-        : "mb-4 rounded-[24px] border border-stone-200/90 bg-gradient-to-br from-white via-amber-50/40 to-stone-100 p-5 shadow-[0_10px_30px_rgba(120,90,40,0.08)]";
+        ? "mb-4 rounded-[24px] border border-[#3a332d] bg-[#211d1a] p-5 shadow-[0_12px_30px_rgba(0,0,0,0.24)]"
+        : "mb-4 rounded-[24px] border border-[#e6dacb] bg-[#fdf9f4] p-5 shadow-[0_12px_30px_rgba(91,63,35,0.06)]";
 
     const panelClass = isDark
-        ? "rounded-[24px] border border-neutral-800 bg-neutral-900/95 p-5 shadow-[0_10px_30px_rgba(0,0,0,0.24)]"
-        : "rounded-[24px] border border-stone-200/90 bg-white/95 p-5 shadow-[0_12px_36px_rgba(120,90,40,0.07)]";
+        ? "rounded-[24px] border border-[#3a332d] bg-[#211d1a] p-5 shadow-[0_10px_24px_rgba(0,0,0,0.2)]"
+        : "rounded-[24px] border border-[#e8ddcf] bg-[#fffdf9] p-5 shadow-[0_10px_26px_rgba(91,63,35,0.05)]";
+
+    const recommendationsPanelClass = isDark
+        ? "rounded-[24px] border border-[#3a332d] bg-[#211d1a] p-5 shadow-[0_10px_24px_rgba(0,0,0,0.2)]"
+        : "rounded-[24px] border border-[#e8ddcf] bg-[#fffdf9] p-5 shadow-[0_10px_26px_rgba(91,63,35,0.05)]";
+
+    const resultCardClass = isDark
+        ? "rounded-[22px] border border-[#4a413a] bg-[#2a2521] p-5 shadow-[0_8px_18px_rgba(0,0,0,0.16)]"
+        : "rounded-[22px] border border-[#e9dfd3] bg-[#fffbf7] p-5 shadow-[0_8px_18px_rgba(91,63,35,0.03)]";
 
     const nestedPanelClass = isDark
-        ? "mt-5 rounded-[20px] border border-neutral-800 bg-neutral-900"
-        : "mt-5 rounded-[20px] border border-stone-200 bg-stone-50/70";
-
-    const mutedTextClass = isDark ? "text-neutral-400" : "text-stone-600";
-    const subtleTextClass = isDark ? "text-neutral-500" : "text-stone-500";
+        ? "mt-5 rounded-[20px] border border-[#342d28] bg-[#1b1816]"
+        : "mt-5 rounded-[20px] border border-[#e7dccf] bg-[#fcf7f0]";
 
     const inputClass = isDark
-        ? "w-full rounded-2xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-neutral-100 outline-none placeholder:text-neutral-500 focus:border-neutral-500"
-        : "w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-stone-900 outline-none placeholder:text-stone-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] focus:border-amber-400 focus:ring-4 focus:ring-amber-100";
-
-    const dropdownClass = isDark
-        ? "absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-neutral-700 bg-neutral-900 shadow-2xl"
-        : "absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-stone-200 bg-white shadow-[0_20px_45px_rgba(60,40,10,0.14)]";
-
-    const dropdownItemClass = isDark
-        ? "block w-full border-b border-neutral-800 px-4 py-3 text-left last:border-b-0 hover:bg-neutral-800"
-        : "block w-full border-b border-stone-100 px-4 py-3 text-left last:border-b-0 hover:bg-amber-50/60";
-
-    const emptyClass = isDark
-        ? "rounded-2xl border border-dashed border-neutral-700 bg-neutral-900 px-4 py-3 text-sm text-neutral-500"
-        : "rounded-2xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-500";
-
-    const selectedClass = isDark
-        ? "flex items-center justify-between gap-3 rounded-2xl border border-teal-900 bg-teal-950/50 px-4 py-3"
-        : "flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3";
+        ? "w-full rounded-2xl border border-[#4a413a] bg-[#171412] px-4 py-3 text-[#f5ede3] outline-none placeholder:text-[#8b7d72] focus:border-[#b78a58] focus:ring-4 focus:ring-[#b78a58]/10"
+        : "w-full rounded-2xl border border-[#e8c9be] bg-[#fcf4f1] px-4 py-3 text-[#2f2925] outline-none placeholder:text-[#9a8d82] focus:border-[#b8653c] focus:ring-4 focus:ring-[#b8653c]/10";
 
     const blacklistClass = isDark
-        ? "flex items-center justify-between gap-3 rounded-2xl border border-red-900 bg-red-950/40 px-4 py-3"
-        : "flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3";
+        ? "flex items-center justify-between gap-3 rounded-2xl border border-[#704136] bg-[#38211b] px-4 py-3"
+        : "flex items-center justify-between gap-3 rounded-2xl border border-[#e8c9be] bg-[#fcf4f1] px-4 py-3";
+
+    const dropdownClass = isDark
+        ? "absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-[#403730] bg-[#211d1a] shadow-[0_18px_40px_rgba(0,0,0,0.32)]"
+        : "absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-[#e6dacb] bg-[#fffdf9] shadow-[0_18px_40px_rgba(91,63,35,0.10)]";
+
+    const dropdownItemClass = isDark
+        ? "block w-full border-b border-[#312b26] px-4 py-3 text-left last:border-b-0 hover:bg-[#2a2521]"
+        : "block w-full border-b border-[#f0e7db] px-4 py-3 text-left last:border-b-0 hover:bg-[#fcf7f0]";
+
+    const emptyClass = isDark
+        ? "rounded-2xl border border-dashed border-[#4a413a] bg-[#1b1816] px-4 py-3 text-sm text-[#a69688]"
+        : "rounded-2xl border border-dashed border-[#dfd3c5] bg-[#fdf8f2] px-4 py-3 text-sm text-[#82766b]";
+
+    const selectedClass = isDark
+        ? "flex items-center justify-between gap-3 rounded-2xl border border-[#5a6141] bg-[#2f3524] px-4 py-3"
+        : "flex items-center justify-between gap-3 rounded-2xl border border-[#cfd1aa] bg-[#eef0d8] px-4 py-3";
 
     const removeBtnClass = isDark
-        ? "rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-1 text-sm"
-        : "rounded-xl border border-stone-300 bg-white px-3 py-1 text-sm text-stone-700 hover:bg-stone-50";
+        ? "rounded-xl border border-[#4a413a] bg-[#171412] px-3 py-1 text-sm"
+        : "rounded-xl border border-[#e0d5c7] bg-white px-3 py-1 text-sm text-[#3a332d] hover:bg-[#fdf8f2]";
 
     const redRemoveBtnClass = isDark
-        ? "rounded-xl border border-red-900 bg-neutral-950 px-3 py-1 text-sm text-red-300"
-        : "rounded-xl border border-rose-200 bg-white px-3 py-1 text-sm text-rose-700 hover:bg-rose-50";
+        ? "rounded-xl border border-[#704136] bg-[#171412] px-3 py-1 text-sm text-[#efc1b5]"
+        : "rounded-xl border border-[#e1b0a2] bg-[#fff8f5] px-3 py-1 text-sm text-[#924d3d] hover:bg-[#fdf0eb]";
 
     const chipClass = isDark
-        ? "rounded-full border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs"
-        : "rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs text-stone-700";
+        ? "rounded-full border border-[#4d453d] bg-[#2a2521] px-2.5 py-1 text-xs text-[#f5ede3]"
+        : "rounded-full border border-[#e4d9bd] bg-[#f6efdc] px-2.5 py-1 text-xs text-[#5f5449]";
 
     const primaryButtonClass = isDark
-        ? "mt-4 w-full rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-black"
-        : "mt-4 w-full rounded-2xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(28,25,23,0.18)] transition hover:bg-stone-800";
+        ? "mt-4 w-full rounded-2xl bg-[#c06a42] px-4 py-3 text-sm font-semibold text-[#fff7f0] transition hover:bg-[#aa5d39]"
+        : "mt-4 w-full rounded-2xl bg-[#b8653c] px-4 py-3 text-sm font-semibold text-[#fff7f0] shadow-[0_10px_20px_rgba(184,101,60,0.18)] transition hover:bg-[#a55834]";
 
-    const tabActiveClass = isDark ? "bg-white text-black" : "bg-stone-900 text-white shadow-sm";
+    const tabActiveClass = isDark
+        ? "bg-[#f5ede3] text-[#211d1a]"
+        : "bg-[#2f2925] text-[#fffaf4]";
+
     const tabInactiveClass = isDark
-        ? "border border-neutral-700 bg-neutral-900 text-neutral-100"
-        : "border border-stone-200 bg-white/90 text-stone-700 hover:bg-stone-50";
+        ? "border border-[#3f3832] bg-[#211d1a] text-[#f5ede3]"
+        : "border border-[#e4d8ca] bg-[#fffdf9] text-[#5f5449] hover:bg-[#fcf7f0]";
 
     const themeButtonClass = isDark
-        ? "rounded-2xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm font-medium text-neutral-100 hover:bg-neutral-800"
-        : "rounded-2xl border border-stone-200 bg-white/95 px-3 py-2 text-sm font-medium text-stone-800 shadow-sm hover:bg-stone-50";
+        ? "rounded-2xl border border-[#433b34] bg-[#211d1a] px-3 py-2 text-sm font-medium text-[#f5ede3] hover:bg-[#2a2521]"
+        : "rounded-2xl border border-[#e4d8ca] bg-[#fffdf9] px-3 py-2 text-sm font-medium text-[#2f2925] hover:bg-[#fcf7f0]";
 
     return (
-        <main className={shellClass}>
+        <main className={`${shellClass} font-sans`}>
             <div className="mx-auto max-w-6xl px-6 py-8">
                 <div className={heroClass}>
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0">
-                            <h1 className="text-3xl font-bold leading-tight">rec_o</h1>
+                            <h1 className="text-3xl font-bold leading-tight tracking-[-0.03em] font-[Fraunces,serif]">
+                                rec_o
+                            </h1>
                             <p className={`mt-1 text-sm ${mutedTextClass}`}>
                                 Search for artists or albums, add them to your query or blacklist, then discover recommendations.
                             </p>
@@ -571,10 +579,10 @@ export default function RecoApp() {
                     </div>
                 </div>
 
-                <div className="mb-6 flex gap-2">
+                <div className="mb-6 flex gap-3">
                     <button
                         onClick={() => setActiveTab("artists")}
-                        className={`rounded-2xl px-4 py-2 text-sm font-semibold transition ${
+                        className={`rounded-[18px] px-4 py-2 text-sm font-semibold transition ${
                             activeTab === "artists" ? tabActiveClass : tabInactiveClass
                         }`}
                     >
@@ -582,7 +590,7 @@ export default function RecoApp() {
                     </button>
                     <button
                         onClick={() => setActiveTab("albums")}
-                        className={`rounded-2xl px-4 py-2 text-sm font-semibold transition ${
+                        className={`rounded-[18px] px-4 py-2 text-sm font-semibold transition ${
                             activeTab === "albums" ? tabActiveClass : tabInactiveClass
                         }`}
                     >
@@ -595,9 +603,6 @@ export default function RecoApp() {
                         <div>
                             <div className={`mb-4 ${panelClass}`}>
                                 <h2 className="mb-2 text-base font-bold">Search artist</h2>
-                                {/* <p className={`mb-3 text-sm ${mutedTextClass}`}> */}
-                                {/*   Search automatically after 1 second, or press Enter to search immediately. */}
-                                {/* </p> */}
 
                                 <div className="relative">
                                     <input
@@ -696,7 +701,7 @@ export default function RecoApp() {
                                     </button>
 
                                     {artistBlacklistOpen && (
-                                        <div className={`border-t px-4 py-4 ${isDark ? "border-neutral-800" : "border-stone-200"}`}>
+                                        <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
                                             <div className="relative">
                                                 <input
                                                     className={inputClass}
@@ -759,7 +764,7 @@ export default function RecoApp() {
                                                     <div className="space-y-2">
                                                         {artistBlacklistedEntries.map(([id, item]) => (
                                                             <div key={id} className={blacklistClass}>
-                                <span className={`text-sm font-medium ${isDark ? "text-red-200" : "text-rose-900"}`}>
+                                <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
                                   {item.label}
                                 </span>
                                                                 <button
@@ -800,7 +805,7 @@ export default function RecoApp() {
                         </div>
 
                         <div>
-                            <div className={panelClass}>
+                            <div className={recommendationsPanelClass}>
                                 <h2 className="mb-3 text-base font-bold">Recommendations</h2>
 
                                 {artistRecommendations.length === 0 ? (
@@ -813,10 +818,7 @@ export default function RecoApp() {
                                             const website = getOfficialUrl(artist.urls);
 
                                             return (
-                                                <div
-                                                    key={`${artist.gid ?? artist.name ?? "artist"}-${idx}`}
-                                                    className={panelClass}
-                                                >
+                                                <div key={`${artist.gid ?? artist.name ?? "artist"}-${idx}`} className={resultCardClass}>
                                                     <div className="mb-2 text-lg font-bold">
                                                         {musicbrainzUrl ? (
                                                             <a
@@ -867,9 +869,6 @@ export default function RecoApp() {
                         <div>
                             <div className={`mb-4 ${panelClass}`}>
                                 <h2 className="mb-2 text-base font-bold">Search album</h2>
-                                {/* <p className={`mb-3 text-sm ${mutedTextClass}`}> */}
-                                {/*   Search automatically after 1 second, or press Enter to search immediately. */}
-                                {/* </p> */}
 
                                 <div className="relative">
                                     <input
@@ -969,7 +968,7 @@ export default function RecoApp() {
                                     </button>
 
                                     {albumBlacklistOpen && (
-                                        <div className={`border-t px-4 py-4 ${isDark ? "border-neutral-800" : "border-stone-200"}`}>
+                                        <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
                                             <div className="relative">
                                                 <input
                                                     className={inputClass}
@@ -1033,7 +1032,7 @@ export default function RecoApp() {
                                                     <div className="space-y-2">
                                                         {albumBlacklistedEntries.map(([id, item]) => (
                                                             <div key={id} className={blacklistClass}>
-                                <span className={`text-sm font-medium ${isDark ? "text-red-200" : "text-rose-900"}`}>
+                                <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
                                   {item.label}
                                 </span>
                                                                 <button
@@ -1074,7 +1073,7 @@ export default function RecoApp() {
                         </div>
 
                         <div>
-                            <div className={panelClass}>
+                            <div className={recommendationsPanelClass}>
                                 <h2 className="mb-3 text-base font-bold">Recommendations</h2>
 
                                 {albumRecommendations.length === 0 ? (
@@ -1088,10 +1087,7 @@ export default function RecoApp() {
                                             const duration = formatDuration(album.length);
 
                                             return (
-                                                <div
-                                                    key={`${album.gid ?? album.title ?? "album"}-${idx}`}
-                                                    className={panelClass}
-                                                >
+                                                <div key={`${album.gid ?? album.title ?? "album"}-${idx}`} className={resultCardClass}>
                                                     <div className="mb-2 text-lg font-bold">
                                                         {musicbrainzUrl ? (
                                                             <a
