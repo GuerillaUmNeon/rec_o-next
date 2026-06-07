@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# rec_o
 
-## Getting Started
+A small recommendation web app for exploring artist and album recommendations with two input modes:
+- **Manual search** for artists or albums.
+- **ListenBrainz profile** lookup for profile-based recommendations.
 
-First, run the development server:
+The interface supports both artist and album flows, light/dark mode, blacklist controls, optional parameters, and recommendation cards with MusicBrainz links when available.
+
+## Features
+
+- Artist and album recommendation tabs.
+- Manual search with autocomplete dropdowns.
+- ListenBrainz profile mode with collapsed optional parameters.
+- Blacklist support for manual search.
+- Adjustable recommendation count.
+- Loading state on recommendation requests.
+- MusicBrainz and official website links in results.
+
+## Environment
+
+Create a `.env.local` file in the project root and copy the values from `.env.local.sample`.
+
+Example:
+
+```env
+API_URL="http://127.0.0.1:8000"
+TOKEN_API_KEY="123abc456def"
+```
+
+### Variables
+
+| Variable | Description |
+|---|---|
+| `API_URL` | Base URL for the backend API server. |
+| `TOKEN_API_KEY` | API key used for authenticated backend requests. |
+
+## Getting started
+
+Clone the repository and move into the project folder:
+
+```bash
+git clone https://github.com/GuerillaUmNeon/rec_o-next.git
+cd rec_o-next
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create `.env.local` from `.env.local.sample`, then start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the backend server separately so it is available at the configured `API_URL`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Input modes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Manual search
 
-## Learn More
+Use the search box to find artists or albums, select one or more entries, optionally add blacklist items, then click **Get recommendations**.
 
-To learn more about Next.js, take a look at the following resources:
+### ListenBrainz profile
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Enter a ListenBrainz username, expand **Optional parameters** if needed, then click **Get recommendations**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Supported optional ListenBrainz parameters:
+- `range`
+- `min_listen`
+- `blacklist`
+- `blacklist_min`
+- `max_results`
+- `ntfy_url`
+- `ntfy_topic`
 
-## Deploy on Vercel
+Supported range values:
+- `this_week`
+- `this_month`
+- `this_year`
+- `week`
+- `month`
+- `year`
+- `all_time`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API routes used by the frontend
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Manual search
+- `/api/search/artist`
+- `/api/search/album`
+- `/api/predict/artist`
+- `/api/predict/album`
+
+### ListenBrainz profile
+- `/api/listenbrainz/artist`
+- `/api/listenbrainz/album`
+
+## Notes
+
+- The ListenBrainz response format is expected to match the recommendation result structure used by manual search.
+- If a ListenBrainz request returns 404, verify that the backend route exists and that the frontend path matches the mounted API prefix.
+- If recommendations do not appear, check browser network requests and backend logs.
