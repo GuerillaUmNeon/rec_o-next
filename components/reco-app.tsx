@@ -16,6 +16,78 @@ const LISTENBRAINZ_RANGE_OPTIONS = [
     { label: "All time", value: "all_time" },
 ] as const;
 
+function BrainLoader({ className = "h-4 w-4" }: { className?: string }) {
+    return (
+        <span className={`inline-flex shrink-0 items-center justify-center ${className}`} aria-hidden="true">
+            <svg
+                viewBox="0 0 512 512"
+                xmlns="http://www.w3.org/2000/svg"
+                className="brain-loader h-full w-full"
+                aria-hidden="true"
+            >
+            <g fill="currentColor" fillRule="evenodd">
+                <path className="st0" d="M502.472,256.833c-6.491-61.075-40.69-110.46-86.082-144.101c-45.887-34.04-103.296-52.724-157.675-52.76
+                    c-56.443,0.009-91.262,7.173-114.312,17.082c-22.776,9.644-33.774,22.98-39.813,30.843c-24.68,4.029-49.262,18.348-68.77,38.697
+                    C15.107,168.343,0.054,197.423,0,229.381c0,34.97,8.112,64.52,24.299,86.498c14.354,19.596,35.288,32.472,60.207,37.148
+                    c1.638,9.456,5.56,20.003,13.672,29.647c8.412,10.06,19.888,17.383,33.454,22.032c13.584,4.675,29.329,6.836,47.234,6.853h75.084
+                    c1.85,4.729,4.108,9.236,7.217,13.213c7.642,9.785,18.649,16.656,31.834,20.96c13.248,4.33,28.859,6.288,46.995,6.296
+                    c8.909,0,17.348-0.407,24.512-0.752h0.026c5.136-0.274,9.555-0.469,12.698-0.469c9.466,0,18.526-2.302,26.318-6.819
+                    c7.793-4.498,14.257-11.166,18.676-19.357c2.232-4.154,3.702-8.51,4.8-12.902c16.727-3.126,30.604-9.236,41.407-17.028
+                    c12.663-9.121,21.367-20.11,27.283-30.09c11.556-19.552,16.267-41.247,16.285-61.384
+                    C511.982,286.064,508.511,270.08,502.472,256.833z M475.862,352.849c-4.649,7.837-11.352,16.241-20.916,23.121
+                    c-9.581,6.872-22.041,12.38-39.06,14.319l-9.519,1.072l-0.7,9.555c-0.292,4.127-1.576,8.767-3.737,12.76
+                    c-2.506,4.578-5.835,7.962-9.918,10.335c-4.1,2.356-9.006,3.71-14.78,3.718c-4.073,0-8.714,0.24-13.858,0.496l1.922-0.088
+                    l-1.914,0.088c-7.145,0.355-15.178,0.736-23.386,0.736c-21.943,0.035-38.299-3.356-48.747-8.864
+                    c-5.251-2.736-9.06-5.906-11.884-9.511c-2.807-3.622-4.711-7.74-5.782-12.884l-1.904-9.218h-92.812
+                    c-16.01,0-29.302-1.992-39.725-5.578c-10.44-3.622-17.94-8.678-23.28-15.054c-6.96-8.306-9.024-17.32-9.289-25.237l-0.31-10.077
+                    l-10.024-1.044C72.72,328.914,55.354,318.97,42.86,302.18c-12.424-16.815-19.791-41.3-19.791-72.798
+                    c-0.054-24.422,11.874-48.474,29.443-66.875c17.463-18.454,40.46-30.674,59.419-32.463l4.348-0.452l2.966-3.206
+                    c1.328-1.452,2.382-2.851,3.294-4.002c5.986-7.474,12.114-15.806,31.002-24.139c18.845-8.156,50.652-15.222,105.174-15.213
+                    c49.076-0.036,102.278,17.232,143.932,48.217c41.726,31.046,71.78,75.153,77.094,129.578l0.203,2.098l0.922,1.887
+                    c4.844,9.776,8.094,23.608,8.066,38.414C488.932,319.776,484.992,337.451,475.862,352.849z"/>
+                <path className="st0" d="M357.042,146.417h24.059c5.172,0,9.378-4.242,9.378-9.573c0-5.215-4.206-9.43-9.378-9.43h-24.059
+                    c-5.331,0-9.555,4.216-9.555,9.43C347.488,142.175,351.711,146.417,357.042,146.417z"/>
+                <path className="st0" d="M244.21,237.307c0,5.287,4.25,9.564,9.501,9.564c5.162,0,9.475-4.276,9.475-9.564v-51.82
+                    c0-2.399,0.709-2.958,0.886-3.179c3.02-2.966,14.274-2.966,22.164-2.966l0.301,0.106h62.226c1.204,0,2.48-0.106,3.906-0.106
+                    c5.012-0.221,11.202-0.434,13.796,2.072c1.647,1.611,2.604,5.19,2.604,9.988v31.809v1.416c-0.204,6.544-0.24,17.56,7.128,25.042
+                    c2.869,2.958,8.2,6.464,16.896,6.464h48.89c5.136,0,9.352-4.233,9.352-9.555c0-5.198-4.216-9.519-9.352-9.519h-48.89l-3.418-0.806
+                    c-1.736-1.797-1.621-8.332-1.621-11.467v-33.385c0-10.307-2.886-18.277-8.394-23.599c-8.484-8.138-20.022-7.801-27.629-7.483
+                    c-1.258,0-2.302,0.045-3.268,0.045h-31.364c0.372-2.622,0.372-5.26,0.274-7.633v-27.602c0-5.189-4.268-9.476-9.448-9.476
+                    c-5.286,0-9.43,4.286-9.43,9.476v27.752c0,2.222,0,5.738-0.47,6.65c0,0-1.301,0.832-6.314,0.832c-1.442,0-2.992,0-4.684,0
+                    c-12.92-0.16-27.778-0.204-36.615,8.474c-2.887,2.922-6.5,8.208-6.5,16.648V237.307z"/>
+                <path className="st0" d="M213.677,159.709c5.304,0,9.555-4.348,9.555-9.528v-13.594h15.93c5.154,0,9.413-4.268,9.413-9.554
+                    c0-5.162-4.259-9.493-9.413-9.493h-15.93v-10.467c0-5.233-4.251-9.528-9.555-9.528c-5.154,0-9.413,4.294-9.413,9.528v43.108
+                    C204.264,155.361,208.523,159.709,213.677,159.709z"/>
+                <path className="st0" d="M110.841,173.682h39.468c6.438-0.229,12.565-0.229,15.452,2.807c2.559,2.498,3.967,8.111,3.967,16.17v37.051
+                    c0,5.242,4.233,9.546,9.581,9.546c5.154,0,9.458-4.303,9.458-9.546v-7.882h14.886c5.251,0,9.44-4.277,9.44-9.51
+                    c0-5.251-4.188-9.599-9.44-9.599h-14.886v-10.06c0-13.672-3.135-23.351-9.626-29.736c-8.421-8.448-19.8-8.368-28.877-8.288h-39.423
+                    c-5.384,0-9.511,4.312-9.511,9.475C101.33,169.387,105.457,173.682,110.841,173.682z"/>
+                <path className="st0" d="M135.892,229.099c0-5.251-4.365-9.555-9.483-9.555H59.791c-5.26,0-9.555,4.304-9.555,9.555
+                    c0,5.233,4.295,9.528,9.555,9.528h24.148v17.339c0,5.286,4.188,9.519,9.386,9.519c5.402,0,9.59-4.233,9.59-9.519v-17.339h23.494
+                    C131.527,238.627,135.892,234.331,135.892,229.099z"/>
+                <path className="st0" d="M194.576,291.412c1.665,0,3.242,0,4.649,0h76.704c17.498,0,30.772-4.64,39.6-13.884
+                    c13.566-14.363,12.619-35.634,11.919-49.687c-0.124-2.683-0.248-5.206-0.248-7.323c0-5.296-4.25-9.51-9.608-9.51
+                    c-5.18,0-9.368,4.215-9.368,9.51c0,2.408,0.124,5.171,0.248,8.111c0.584,12.256,1.24,27.337-6.854,35.873
+                    c-4.941,5.26-13.682,7.89-25.689,7.89h-76.704c-1.337,0-2.7,0-4.348,0c-15.133-0.23-40.584-0.638-56.753,15.319
+                    c-9.068,8.944-13.681,21.545-13.681,37.396c0,5.153,4.17,9.52,9.484,9.52c5.18,0,9.51-4.366,9.51-9.52
+                    c0-10.768,2.594-18.579,8.049-23.918C161.935,290.934,181.612,291.235,194.576,291.412z"/>
+                <path className="st0" d="M323.96,332.616c0-5.162-4.171-9.502-9.475-9.502H194.107c-5.19,0-9.538,4.34-9.538,9.502
+                    c0,5.268,4.348,9.519,9.538,9.519h36.81v18.985c0,5.323,4.225,9.502,9.458,9.502c5.251,0,9.493-4.179,9.493-9.502v-18.985h64.617
+                    C319.788,342.135,323.96,337.884,323.96,332.616z"/>
+                <path className="st0" d="M377.887,370.065h-4.471v-17.693c0-5.384-4.18-9.528-9.475-9.528c-5.26,0-9.502,4.145-9.502,9.528v17.693
+                    h-32.941c-5.242,0-9.502,4.241-9.502,9.528c0,5.224,4.26,9.448,9.502,9.448h56.39c5.208,0,9.484-4.224,9.484-9.448
+                    C387.371,374.305,383.095,370.065,377.887,370.065z"/>
+                <path className="st0" d="M421.579,323.114v-15.523h3.419c5.357,0,9.599-4.17,9.599-9.43c0-5.251-4.242-9.555-9.599-9.555h-66.459
+                    c-5.225,0-9.511,4.304-9.511,9.555c0,5.26,4.286,9.43,9.511,9.43h43.983v15.523c0,5.358,4.313,9.502,9.556,9.502
+                    C417.311,332.616,421.579,328.472,421.579,323.114z"/>
+                <path className="st0" d="M451.333,347.909h-24.042c-5.304,0-9.546,4.18-9.546,9.467c0,5.286,4.241,9.43,9.546,9.43h24.042
+                    c5.33,0,9.616-4.144,9.616-9.43C460.95,352.089,456.663,347.909,451.333,347.909z"/>
+            </g>
+            </svg>
+        </span>
+    );
+}
+
 type ThemeMode = "light" | "dark";
 type MainTab = "artists" | "albums";
 type InputMode = "manual" | "listenbrainz";
@@ -34,7 +106,7 @@ type ArtistSearchRow = {
 };
 
 type AlbumSearchRow = {
-    release_group_id: string;
+    release_group_id: string | number;
     gid?: string;
     title?: string;
     artist?: string;
@@ -61,7 +133,6 @@ type AlbumPredictRow = {
 };
 
 type ListenBrainzParams = {
-    username: string;
     range: string;
     min_listen: number;
     blacklist: string;
@@ -118,22 +189,13 @@ function canMakeRequest(timestamps: number[]) {
     };
 }
 
-function Spinner() {
-    return (
-        <span
-            className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white"
-            aria-hidden="true"
-        />
-    );
-}
-
 export default function RecoApp() {
     const [theme, setTheme] = useState<ThemeMode>("light");
     const [mounted, setMounted] = useState(false);
 
     const [activeTab, setActiveTab] = useState<MainTab>("artists");
-    const [artistInputMode, setArtistInputMode] = useState<InputMode>("manual");
-    const [albumInputMode, setAlbumInputMode] = useState<InputMode>("manual");
+    const [inputMode, setInputMode] = useState<InputMode>("manual");
+    const [listenBrainzUsername, setListenBrainzUsername] = useState("");
 
     const [artistQuery, setArtistQuery] = useState("");
     const [artistSearchResults, setArtistSearchResults] = useState<ArtistSearchRow[]>([]);
@@ -155,8 +217,12 @@ export default function RecoApp() {
     const [albumQuery, setAlbumQuery] = useState("");
     const [albumSearchResults, setAlbumSearchResults] = useState<AlbumSearchRow[]>([]);
     const [albumSearchError, setAlbumSearchError] = useState<string | null>(null);
-    const [albumSelected, setAlbumSelected] = useState<Record<string, { label: string; title?: string; artist?: string }>>({});
-    const [albumBlacklisted, setAlbumBlacklisted] = useState<Record<string, { label: string; title?: string; artist?: string }>>({});
+    const [albumSelected, setAlbumSelected] = useState<
+        Record<string, { label: string; title?: string; artist?: string }>
+    >({});
+    const [albumBlacklisted, setAlbumBlacklisted] = useState<
+        Record<string, { label: string; title?: string; artist?: string }>
+    >({});
     const [albumTopN, setAlbumTopN] = useState(5);
     const [albumRecommendations, setAlbumRecommendations] = useState<AlbumPredictRow[]>([]);
     const [albumRequestTimestamps, setAlbumRequestTimestamps] = useState<number[]>([]);
@@ -173,7 +239,6 @@ export default function RecoApp() {
     const [albumLbOptionalOpen, setAlbumLbOptionalOpen] = useState(false);
 
     const [artistLbParams, setArtistLbParams] = useState<ListenBrainzParams>({
-        username: "",
         range: "week",
         min_listen: 5,
         blacklist: "",
@@ -184,7 +249,6 @@ export default function RecoApp() {
     });
 
     const [albumLbParams, setAlbumLbParams] = useState<ListenBrainzParams>({
-        username: "",
         range: "week",
         min_listen: 5,
         blacklist: "",
@@ -391,7 +455,7 @@ export default function RecoApp() {
     }
 
     useEffect(() => {
-        if (artistInputMode !== "manual") return;
+        if (activeTab !== "artists" || inputMode !== "manual") return;
 
         const trimmed = artistQuery.trim();
 
@@ -408,10 +472,10 @@ export default function RecoApp() {
         }, SEARCH_DEBOUNCE_MS);
 
         return () => clearTimeout(timer);
-    }, [artistQuery, artistInputMode]);
+    }, [artistQuery, activeTab, inputMode]);
 
     useEffect(() => {
-        if (artistInputMode !== "manual") return;
+        if (activeTab !== "artists" || inputMode !== "manual") return;
 
         const trimmed = artistBlacklistQuery.trim();
 
@@ -427,10 +491,10 @@ export default function RecoApp() {
         }, SEARCH_DEBOUNCE_MS);
 
         return () => clearTimeout(timer);
-    }, [artistBlacklistQuery, artistInputMode]);
+    }, [artistBlacklistQuery, activeTab, inputMode]);
 
     useEffect(() => {
-        if (albumInputMode !== "manual") return;
+        if (activeTab !== "albums" || inputMode !== "manual") return;
 
         const trimmed = albumQuery.trim();
 
@@ -447,10 +511,10 @@ export default function RecoApp() {
         }, SEARCH_DEBOUNCE_MS);
 
         return () => clearTimeout(timer);
-    }, [albumQuery, albumInputMode]);
+    }, [albumQuery, activeTab, inputMode]);
 
     useEffect(() => {
-        if (albumInputMode !== "manual") return;
+        if (activeTab !== "albums" || inputMode !== "manual") return;
 
         const trimmed = albumBlacklistQuery.trim();
 
@@ -466,7 +530,7 @@ export default function RecoApp() {
         }, SEARCH_DEBOUNCE_MS);
 
         return () => clearTimeout(timer);
-    }, [albumBlacklistQuery, albumInputMode]);
+    }, [albumBlacklistQuery, activeTab, inputMode]);
 
     async function fetchArtistRecommendations() {
         const ids = Object.keys(artistSelected);
@@ -554,7 +618,7 @@ export default function RecoApp() {
     }
 
     async function fetchListenBrainzArtistRecommendations() {
-        if (!artistLbParams.username.trim()) {
+        if (!listenBrainzUsername.trim()) {
             alert("Enter a ListenBrainz username.");
             return;
         }
@@ -572,7 +636,7 @@ export default function RecoApp() {
 
         try {
             const payload = {
-                username: artistLbParams.username.trim(),
+                username: listenBrainzUsername.trim(),
                 range: artistLbParams.range,
                 min_listen: artistLbParams.min_listen,
                 blacklist: artistLbParams.blacklist.trim() || null,
@@ -601,7 +665,7 @@ export default function RecoApp() {
     }
 
     async function fetchListenBrainzAlbumRecommendations() {
-        if (!albumLbParams.username.trim()) {
+        if (!listenBrainzUsername.trim()) {
             alert("Enter a ListenBrainz username.");
             return;
         }
@@ -619,7 +683,7 @@ export default function RecoApp() {
 
         try {
             const payload = {
-                username: albumLbParams.username.trim(),
+                username: listenBrainzUsername.trim(),
                 range: albumLbParams.range,
                 min_listen: albumLbParams.min_listen,
                 blacklist: albumLbParams.blacklist.trim() || null,
@@ -665,9 +729,7 @@ export default function RecoApp() {
         ? "rounded-[24px] border border-[#3a332d] bg-[#211d1a] p-5 shadow-[0_10px_24px_rgba(0,0,0,0.2)]"
         : "rounded-[24px] border border-[#e8ddcf] bg-[#fffdf9] p-5 shadow-[0_10px_26px_rgba(91,63,35,0.05)]";
 
-    const recommendationsPanelClass = isDark
-        ? "rounded-[24px] border border-[#3a332d] bg-[#211d1a] p-5 shadow-[0_10px_24px_rgba(0,0,0,0.2)]"
-        : "rounded-[24px] border border-[#e8ddcf] bg-[#fffdf9] p-5 shadow-[0_10px_26px_rgba(91,63,35,0.05)]";
+    const recommendationsPanelClass = panelClass;
 
     const resultCardClass = isDark
         ? "rounded-[22px] border border-[#4a413a] bg-[#2a2521] p-5 shadow-[0_8px_18px_rgba(0,0,0,0.16)]"
@@ -721,27 +783,37 @@ export default function RecoApp() {
         ? "mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#c06a42] px-4 py-3 text-sm font-semibold text-[#fff7f0] transition hover:bg-[#aa5d39]"
         : "mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b8653c] px-4 py-3 text-sm font-semibold text-[#fff7f0] shadow-[0_10px_20px_rgba(184,101,60,0.18)] transition hover:bg-[#a55834]";
 
-    const tabActiveClass = isDark
-        ? "bg-[#f5ede3] text-[#211d1a]"
-        : "bg-[#2f2925] text-[#fffaf4]";
+    const tabActiveClass = isDark ? "bg-[#f5ede3] text-[#211d1a]" : "bg-[#2f2925] text-[#fffaf4]";
 
     const tabInactiveClass = isDark
         ? "border border-[#3f3832] bg-[#211d1a] text-[#f5ede3]"
         : "border border-[#e4d8ca] bg-[#fffdf9] text-[#5f5449] hover:bg-[#fcf7f0]";
 
     const subTabActiveClass = isDark
-        ? "bg-[#2a2521] text-[#f5ede3] border border-[#4a413a]"
-        : "bg-[#fcf4f1] text-[#2f2925] border border-[#e8c9be]";
+        ? "border border-[#4a413a] bg-[#2a2521] text-[#f5ede3]"
+        : "border border-[#e8c9be] bg-[#fcf4f1] text-[#2f2925]";
 
     const subTabInactiveClass = isDark
-        ? "bg-transparent text-[#a69688] border border-[#342d28] hover:bg-[#211d1a]"
-        : "bg-transparent text-[#908379] border border-[#e7dccf] hover:bg-[#fcf7f0]";
+        ? "border border-[#342d28] bg-transparent text-[#a69688] hover:bg-[#211d1a]"
+        : "border border-[#e7dccf] bg-transparent text-[#908379] hover:bg-[#fcf7f0]";
 
     const themeButtonClass = isDark
         ? "rounded-2xl border border-[#433b34] bg-[#211d1a] px-3 py-2 text-sm font-medium text-[#f5ede3] hover:bg-[#2a2521]"
         : "rounded-2xl border border-[#e4d8ca] bg-[#fffdf9] px-3 py-2 text-sm font-medium text-[#2f2925] hover:bg-[#fcf7f0]";
 
     const optionalHeaderClass = "flex w-full items-center justify-between px-4 py-4 text-left text-base font-bold";
+
+    function renderThinking(isLoading: boolean) {
+        return isLoading ? (
+            <span className="loading-blink inline-flex items-center gap-2">
+                <BrainLoader className="h-6 w-6" />
+                <span>rec_o is thinking</span>
+                <BrainLoader className="h-6 w-6" />
+            </span>
+        ) : (
+            "Get recommendations"
+        );
+    }
 
     function renderArtistResults() {
         return (
@@ -912,119 +984,201 @@ export default function RecoApp() {
                     </div>
                 </div>
 
-                <div className="mb-6 flex gap-3">
+                <div className="mb-6 flex flex-wrap gap-2">
                     <button
-                        onClick={() => setActiveTab("artists")}
-                        className={`rounded-[18px] px-4 py-2 text-sm font-semibold transition ${activeTab === "artists" ? tabActiveClass : tabInactiveClass}`}
+                        type="button"
+                        onClick={() => setInputMode("manual")}
+                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${
+                            inputMode === "manual" ? subTabActiveClass : subTabInactiveClass
+                        }`}
                     >
-                        🎤 Artists
+                        🔎 Manual search
                     </button>
                     <button
-                        onClick={() => setActiveTab("albums")}
-                        className={`rounded-[18px] px-4 py-2 text-sm font-semibold transition ${activeTab === "albums" ? tabActiveClass : tabInactiveClass}`}
+                        type="button"
+                        onClick={() => setInputMode("listenbrainz")}
+                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${
+                            inputMode === "listenbrainz" ? subTabActiveClass : subTabInactiveClass
+                        }`}
                     >
-                        💿 Albums
+                        🧠 ListenBrainz profile
                     </button>
                 </div>
 
-                {activeTab === "artists" && (
-                    <div className="grid gap-6 lg:grid-cols-2">
-                        <div>
-                            <div className={`mb-4 ${panelClass}`}>
-                                <div className="mb-4 flex gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => setArtistInputMode("manual")}
-                                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${artistInputMode === "manual" ? subTabActiveClass : subTabInactiveClass}`}
-                                    >
-                                        Manual search
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setArtistInputMode("listenbrainz")}
-                                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${artistInputMode === "listenbrainz" ? subTabActiveClass : subTabInactiveClass}`}
-                                    >
-                                        ListenBrainz profile
-                                    </button>
-                                </div>
+                <div className="grid gap-6 lg:grid-cols-2">
+                    <div>
+                        <div className={`mb-4 ${panelClass}`}>
+                            <div className="mb-4 flex flex-wrap gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveTab("artists")}
+                                    className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${
+                                        activeTab === "artists" ? tabActiveClass : tabInactiveClass
+                                    }`}
+                                >
+                                    🎤 Artists
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveTab("albums")}
+                                    className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${
+                                        activeTab === "albums" ? tabActiveClass : tabInactiveClass
+                                    }`}
+                                >
+                                    💿 Albums
+                                </button>
+                            </div>
 
-                                {artistInputMode === "manual" ? (
-                                    <>
-                                        <h2 className="mb-2 text-base font-bold">Search artist</h2>
+                            {activeTab === "artists" && inputMode === "manual" && (
+                                <>
+                                    <h2 className="mb-2 text-base font-bold">Search artist</h2>
 
-                                        <div className="relative">
-                                            <input
-                                                className={inputClass}
-                                                placeholder="Type an artist name..."
-                                                value={artistQuery}
-                                                onChange={(e) => setArtistQuery(e.target.value)}
-                                                onKeyDown={handleArtistEnterSearch}
-                                                onFocus={() => artistSearchResults.length > 0 && setArtistDropdownOpen(true)}
-                                                onBlur={() => setTimeout(() => setArtistDropdownOpen(false), 150)}
-                                            />
-
-                                            {artistDropdownOpen && artistSearchResults.length > 0 && (
-                                                <div className={dropdownClass}>
-                                                    {artistSearchResults.map((artist, idx) => {
-                                                        const id = String(artist.artist_id);
-
-                                                        return (
-                                                            <button
-                                                                key={`${id}-${idx}`}
-                                                                type="button"
-                                                                className={dropdownItemClass}
-                                                                onMouseDown={(e) => e.preventDefault()}
-                                                                onClick={() => {
-                                                                    setArtistSelected((prev) => ({
-                                                                        ...prev,
-                                                                        [id]: {
-                                                                            label: formatArtist(artist),
-                                                                            name: artist.name,
-                                                                        },
-                                                                    }));
-
-                                                                    setArtistBlacklisted((prev) => {
-                                                                        const copy = { ...prev };
-                                                                        delete copy[id];
-                                                                        return copy;
-                                                                    });
-
-                                                                    setArtistQuery("");
-                                                                    setArtistSearchResults([]);
-                                                                    setArtistDropdownOpen(false);
-                                                                    setArtistSearchError(null);
-                                                                    setArtistHasSearched(false);
-                                                                }}
-                                                            >
-                                                                <div className="text-sm font-medium">{artist.name ?? "Unknown artist"}</div>
-                                                                {artist.disambiguation && (
-                                                                    <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
-                                                                        {artist.disambiguation}
-                                                                    </div>
-                                                                )}
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {artistSearchError && <p className="mt-3 text-sm text-amber-700">{artistSearchError}</p>}
-
-                                        {artistHasSearched && !artistSearchResults.length && !artistSearchError && (
-                                            <div className={`mt-3 ${emptyClass}`}>No artist found for this search.</div>
-                                        )}
-                                    </>
-                                ) : (
-                                    <>
-                                        <h2 className="mb-2 text-base font-bold">ListenBrainz username</h2>
+                                    <div className="relative">
                                         <input
                                             className={inputClass}
-                                            placeholder="Enter a ListenBrainz username..."
-                                            value={artistLbParams.username}
-                                            onChange={(e) => setArtistLbParams((prev) => ({ ...prev, username: e.target.value }))}
+                                            placeholder="Type an artist name..."
+                                            value={artistQuery}
+                                            onChange={(e) => setArtistQuery(e.target.value)}
+                                            onKeyDown={handleArtistEnterSearch}
+                                            onFocus={() => artistSearchResults.length > 0 && setArtistDropdownOpen(true)}
+                                            onBlur={() => setTimeout(() => setArtistDropdownOpen(false), 150)}
                                         />
 
+                                        {artistDropdownOpen && artistSearchResults.length > 0 && (
+                                            <div className={dropdownClass}>
+                                                {artistSearchResults.map((artist, idx) => {
+                                                    const id = String(artist.artist_id);
+
+                                                    return (
+                                                        <button
+                                                            key={`${id}-${idx}`}
+                                                            type="button"
+                                                            className={dropdownItemClass}
+                                                            onMouseDown={(e) => e.preventDefault()}
+                                                            onClick={() => {
+                                                                setArtistSelected((prev) => ({
+                                                                    ...prev,
+                                                                    [id]: {
+                                                                        label: formatArtist(artist),
+                                                                        name: artist.name,
+                                                                    },
+                                                                }));
+
+                                                                setArtistBlacklisted((prev) => {
+                                                                    const copy = { ...prev };
+                                                                    delete copy[id];
+                                                                    return copy;
+                                                                });
+
+                                                                setArtistQuery("");
+                                                                setArtistSearchResults([]);
+                                                                setArtistDropdownOpen(false);
+                                                                setArtistSearchError(null);
+                                                                setArtistHasSearched(false);
+                                                            }}
+                                                        >
+                                                            <div className="text-sm font-medium">{artist.name ?? "Unknown artist"}</div>
+                                                            {artist.disambiguation && (
+                                                                <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
+                                                                    {artist.disambiguation}
+                                                                </div>
+                                                            )}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {artistSearchError && <p className="mt-3 text-sm text-amber-700">{artistSearchError}</p>}
+
+                                    {artistHasSearched && !artistSearchResults.length && !artistSearchError && (
+                                        <div className={`mt-3 ${emptyClass}`}>No artist found for this search.</div>
+                                    )}
+                                </>
+                            )}
+
+                            {activeTab === "albums" && inputMode === "manual" && (
+                                <>
+                                    <h2 className="mb-2 text-base font-bold">Search album</h2>
+
+                                    <div className="relative">
+                                        <input
+                                            className={inputClass}
+                                            placeholder="Type an album, EP or single title..."
+                                            value={albumQuery}
+                                            onChange={(e) => setAlbumQuery(e.target.value)}
+                                            onKeyDown={handleAlbumEnterSearch}
+                                            onFocus={() => albumSearchResults.length > 0 && setAlbumDropdownOpen(true)}
+                                            onBlur={() => setTimeout(() => setAlbumDropdownOpen(false), 150)}
+                                        />
+
+                                        {albumDropdownOpen && albumSearchResults.length > 0 && (
+                                            <div className={dropdownClass}>
+                                                {albumSearchResults.map((album, idx) => {
+                                                    const id = String(album.release_group_id);
+
+                                                    return (
+                                                        <button
+                                                            key={`${id}-${idx}`}
+                                                            type="button"
+                                                            className={dropdownItemClass}
+                                                            onMouseDown={(e) => e.preventDefault()}
+                                                            onClick={() => {
+                                                                setAlbumSelected((prev) => ({
+                                                                    ...prev,
+                                                                    [id]: {
+                                                                        label: formatAlbum(album),
+                                                                        title: album.title,
+                                                                        artist: album.artist,
+                                                                    },
+                                                                }));
+
+                                                                setAlbumBlacklisted((prev) => {
+                                                                    const copy = { ...prev };
+                                                                    delete copy[id];
+                                                                    return copy;
+                                                                });
+
+                                                                setAlbumQuery("");
+                                                                setAlbumSearchResults([]);
+                                                                setAlbumDropdownOpen(false);
+                                                                setAlbumSearchError(null);
+                                                                setAlbumHasSearched(false);
+                                                            }}
+                                                        >
+                                                            <div className="text-sm font-medium">{formatAlbum(album)}</div>
+                                                            {album.disambiguation && (
+                                                                <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
+                                                                    {album.disambiguation}
+                                                                </div>
+                                                            )}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {albumSearchError && <p className="mt-3 text-sm text-amber-700">{albumSearchError}</p>}
+
+                                    {albumHasSearched && !albumSearchResults.length && !albumSearchError && (
+                                        <div className={`mt-3 ${emptyClass}`}>No album found for this search.</div>
+                                    )}
+                                </>
+                            )}
+
+                            {inputMode === "listenbrainz" && (
+                                <>
+                                    <h2 className="mb-2 text-base font-bold">ListenBrainz username</h2>
+                                    <input
+                                        className={inputClass}
+                                        placeholder="Enter a ListenBrainz username..."
+                                        value={listenBrainzUsername}
+                                        onChange={(e) => setListenBrainzUsername(e.target.value)}
+                                    />
+
+                                    {activeTab === "artists" && (
                                         <div className={nestedPanelClass}>
                                             <button
                                                 type="button"
@@ -1032,17 +1186,25 @@ export default function RecoApp() {
                                                 className={optionalHeaderClass}
                                             >
                                                 <span>Optional parameters</span>
-                                                <span className={`text-sm ${subtleTextClass}`}>{artistLbOptionalOpen ? "Hide" : "Show"}</span>
+                                                <span className={`text-sm ${subtleTextClass}`}>
+                                                    {artistLbOptionalOpen ? "Hide" : "Show"}
+                                                </span>
                                             </button>
 
                                             {artistLbOptionalOpen && (
-                                                <div className={`grid gap-4 border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
+                                                <div
+                                                    className={`grid gap-4 border-t px-4 py-4 ${
+                                                        isDark ? "border-[#342d28]" : "border-[#e4d9cb]"
+                                                    }`}
+                                                >
                                                     <div>
                                                         <label className="mb-2 block text-sm font-semibold">Range</label>
                                                         <select
                                                             className={selectClass}
                                                             value={artistLbParams.range}
-                                                            onChange={(e) => setArtistLbParams((prev) => ({ ...prev, range: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setArtistLbParams((prev) => ({ ...prev, range: e.target.value }))
+                                                            }
                                                         >
                                                             {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
                                                                 <option key={option.value} value={option.value}>
@@ -1059,7 +1221,10 @@ export default function RecoApp() {
                                                             min={0}
                                                             value={artistLbParams.min_listen}
                                                             onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, min_listen: Number(e.target.value) }))
+                                                                setArtistLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    min_listen: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1070,7 +1235,9 @@ export default function RecoApp() {
                                                         <select
                                                             className={selectClass}
                                                             value={artistLbParams.blacklist}
-                                                            onChange={(e) => setArtistLbParams((prev) => ({ ...prev, blacklist: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setArtistLbParams((prev) => ({ ...prev, blacklist: e.target.value }))
+                                                            }
                                                         >
                                                             <option value="">No blacklist range</option>
                                                             {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
@@ -1088,7 +1255,10 @@ export default function RecoApp() {
                                                             min={0}
                                                             value={artistLbParams.blacklist_min}
                                                             onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, blacklist_min: Number(e.target.value) }))
+                                                                setArtistLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    blacklist_min: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1102,7 +1272,10 @@ export default function RecoApp() {
                                                             max={100}
                                                             value={artistLbParams.max_results}
                                                             onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, max_results: Number(e.target.value) }))
+                                                                setArtistLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    max_results: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1114,7 +1287,9 @@ export default function RecoApp() {
                                                             className={inputClass}
                                                             placeholder="Optional ntfy URL..."
                                                             value={artistLbParams.ntfy_url}
-                                                            onChange={(e) => setArtistLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setArtistLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
+                                                            }
                                                         />
                                                     </div>
 
@@ -1124,304 +1299,17 @@ export default function RecoApp() {
                                                             className={inputClass}
                                                             placeholder="Optional ntfy topic..."
                                                             value={artistLbParams.ntfy_topic}
-                                                            onChange={(e) => setArtistLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setArtistLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
+                                                            }
                                                         />
                                                     </div>
                                                 </div>
                                             )}
                                         </div>
-                                    </>
-                                )}
-                            </div>
-
-                            {artistInputMode === "manual" && (
-                                <div className={panelClass}>
-                                    <h3 className="mb-3 text-base font-bold">Selected artists</h3>
-
-                                    {artistSelectedEntries.length === 0 ? (
-                                        <div className={emptyClass}>No selected artists.</div>
-                                    ) : (
-                                        <div className="space-y-2">
-                                            {artistSelectedEntries.map(([id, item]) => (
-                                                <div key={id} className={selectedClass}>
-                                                    <span className="text-sm font-medium">{item.label}</span>
-                                                    <button
-                                                        className={removeBtnClass}
-                                                        onClick={() =>
-                                                            setArtistSelected((prev) => {
-                                                                const copy = { ...prev };
-                                                                delete copy[id];
-                                                                return copy;
-                                                            })
-                                                        }
-                                                    >
-                                                        ✕
-                                                    </button>
-                                                </div>
-                                            ))}
-                                        </div>
                                     )}
 
-                                    <div className={nestedPanelClass}>
-                                        <button
-                                            type="button"
-                                            onClick={() => setArtistOptionalOpen((v) => !v)}
-                                            className={optionalHeaderClass}
-                                        >
-                                            <span>Optional parameters</span>
-                                            <span className={`text-sm ${subtleTextClass}`}>{artistOptionalOpen ? "Hide" : "Show"}</span>
-                                        </button>
-
-                                        {artistOptionalOpen && (
-                                            <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
-                                                <label className="block text-sm font-semibold">Blacklist artists</label>
-
-                                                <div className="relative mt-2">
-                                                    <input
-                                                        className={inputClass}
-                                                        placeholder="Search artist to blacklist..."
-                                                        value={artistBlacklistQuery}
-                                                        onChange={(e) => setArtistBlacklistQuery(e.target.value)}
-                                                        onKeyDown={handleArtistBlacklistEnterSearch}
-                                                        onFocus={() => artistBlacklistSearchResults.length > 0 && setArtistBlacklistDropdownOpen(true)}
-                                                        onBlur={() => setTimeout(() => setArtistBlacklistDropdownOpen(false), 150)}
-                                                    />
-
-                                                    {artistBlacklistDropdownOpen && artistBlacklistSearchResults.length > 0 && (
-                                                        <div className={dropdownClass}>
-                                                            {artistBlacklistSearchResults.map((artist, idx) => {
-                                                                const id = String(artist.artist_id);
-
-                                                                return (
-                                                                    <button
-                                                                        key={`${id}-${idx}`}
-                                                                        type="button"
-                                                                        className={dropdownItemClass}
-                                                                        onMouseDown={(e) => e.preventDefault()}
-                                                                        onClick={() => {
-                                                                            setArtistBlacklisted((prev) => ({
-                                                                                ...prev,
-                                                                                [id]: {
-                                                                                    label: formatArtist(artist),
-                                                                                    name: artist.name,
-                                                                                },
-                                                                            }));
-
-                                                                            setArtistSelected((prev) => {
-                                                                                const copy = { ...prev };
-                                                                                delete copy[id];
-                                                                                return copy;
-                                                                            });
-
-                                                                            setArtistBlacklistQuery("");
-                                                                            setArtistBlacklistSearchResults([]);
-                                                                            setArtistBlacklistDropdownOpen(false);
-                                                                            setArtistBlacklistHasSearched(false);
-                                                                        }}
-                                                                    >
-                                                                        <div className="text-sm font-medium">{artist.name ?? "Unknown artist"}</div>
-                                                                        {artist.disambiguation && (
-                                                                            <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
-                                                                                {artist.disambiguation}
-                                                                            </div>
-                                                                        )}
-                                                                    </button>
-                                                                );
-                                                            })}
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                {artistBlacklistHasSearched && !artistBlacklistSearchResults.length && (
-                                                    <div className={`mt-3 ${emptyClass}`}>No artist found for blacklist search.</div>
-                                                )}
-
-                                                <div className="mt-4">
-                                                    {artistBlacklistedEntries.length === 0 ? (
-                                                        <div className={emptyClass}>No blacklisted artists.</div>
-                                                    ) : (
-                                                        <div className="space-y-2">
-                                                            {artistBlacklistedEntries.map(([id, item]) => (
-                                                                <div key={id} className={blacklistClass}>
-                                                                    <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
-                                                                        {item.label}
-                                                                    </span>
-                                                                    <button
-                                                                        className={redRemoveBtnClass}
-                                                                        onClick={() =>
-                                                                            setArtistBlacklisted((prev) => {
-                                                                                const copy = { ...prev };
-                                                                                delete copy[id];
-                                                                                return copy;
-                                                                            })
-                                                                        }
-                                                                    >
-                                                                        ✕
-                                                                    </button>
-                                                                </div>
-                                                            ))}
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
-                                                <input
-                                                    type="number"
-                                                    min={1}
-                                                    max={50}
-                                                    value={artistTopN}
-                                                    onChange={(e) => setArtistTopN(Number(e.target.value))}
-                                                    className={`${inputClass} mt-2`}
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <button
-                                        className={primaryButtonClass}
-                                        onClick={fetchArtistRecommendations}
-                                        aria-busy={artistLoading}
-                                        aria-disabled={artistLoading}
-                                    >
-                                        {artistLoading ? (
-                                            <>
-                                                <Spinner />
-                                                Loading...
-                                            </>
-                                        ) : (
-                                            "Get recommendations"
-                                        )}
-                                    </button>
-                                </div>
-                            )}
-
-                            {artistInputMode === "listenbrainz" && (
-                                <div className={panelClass}>
-                                    <button
-                                        className={primaryButtonClass}
-                                        onClick={() => {
-                                            if (artistLoading) return;
-                                            fetchListenBrainzArtistRecommendations();
-                                        }}
-                                        aria-busy={artistLoading}
-                                        aria-disabled={artistLoading}
-                                    >
-                                        {artistLoading ? (
-                                            <>
-                                                <Spinner />
-                                                Loading...
-                                            </>
-                                        ) : (
-                                            "Get recommendations"
-                                        )}
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-
-                        <div>{renderArtistResults()}</div>
-                    </div>
-                )}
-
-                {activeTab === "albums" && (
-                    <div className="grid gap-6 lg:grid-cols-2">
-                        <div>
-                            <div className={`mb-4 ${panelClass}`}>
-                                <div className="mb-4 flex gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => setAlbumInputMode("manual")}
-                                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${albumInputMode === "manual" ? subTabActiveClass : subTabInactiveClass}`}
-                                    >
-                                        Manual search
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setAlbumInputMode("listenbrainz")}
-                                        className={`rounded-[16px] px-4 py-2 text-sm font-semibold transition ${albumInputMode === "listenbrainz" ? subTabActiveClass : subTabInactiveClass}`}
-                                    >
-                                        ListenBrainz profile
-                                    </button>
-                                </div>
-
-                                {albumInputMode === "manual" ? (
-                                    <>
-                                        <h2 className="mb-2 text-base font-bold">Search album</h2>
-
-                                        <div className="relative">
-                                            <input
-                                                className={inputClass}
-                                                placeholder="Type an album, EP or single title..."
-                                                value={albumQuery}
-                                                onChange={(e) => setAlbumQuery(e.target.value)}
-                                                onKeyDown={handleAlbumEnterSearch}
-                                                onFocus={() => albumSearchResults.length > 0 && setAlbumDropdownOpen(true)}
-                                                onBlur={() => setTimeout(() => setAlbumDropdownOpen(false), 150)}
-                                            />
-
-                                            {albumDropdownOpen && albumSearchResults.length > 0 && (
-                                                <div className={dropdownClass}>
-                                                    {albumSearchResults.map((album, idx) => {
-                                                        const id = String(album.release_group_id);
-
-                                                        return (
-                                                            <button
-                                                                key={`${id}-${idx}`}
-                                                                type="button"
-                                                                className={dropdownItemClass}
-                                                                onMouseDown={(e) => e.preventDefault()}
-                                                                onClick={() => {
-                                                                    setAlbumSelected((prev) => ({
-                                                                        ...prev,
-                                                                        [id]: {
-                                                                            label: formatAlbum(album),
-                                                                            title: album.title,
-                                                                            artist: album.artist,
-                                                                        },
-                                                                    }));
-
-                                                                    setAlbumBlacklisted((prev) => {
-                                                                        const copy = { ...prev };
-                                                                        delete copy[id];
-                                                                        return copy;
-                                                                    });
-
-                                                                    setAlbumQuery("");
-                                                                    setAlbumSearchResults([]);
-                                                                    setAlbumDropdownOpen(false);
-                                                                    setAlbumSearchError(null);
-                                                                    setAlbumHasSearched(false);
-                                                                }}
-                                                            >
-                                                                <div className="text-sm font-medium">{formatAlbum(album)}</div>
-                                                                {album.disambiguation && (
-                                                                    <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
-                                                                        {album.disambiguation}
-                                                                    </div>
-                                                                )}
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {albumSearchError && <p className="mt-3 text-sm text-amber-700">{albumSearchError}</p>}
-
-                                        {albumHasSearched && !albumSearchResults.length && !albumSearchError && (
-                                            <div className={`mt-3 ${emptyClass}`}>No album found for this search.</div>
-                                        )}
-                                    </>
-                                ) : (
-                                    <>
-                                        <h2 className="mb-2 text-base font-bold">ListenBrainz username</h2>
-                                        <input
-                                            className={inputClass}
-                                            placeholder="Enter a ListenBrainz username..."
-                                            value={albumLbParams.username}
-                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, username: e.target.value }))}
-                                        />
-
+                                    {activeTab === "albums" && (
                                         <div className={nestedPanelClass}>
                                             <button
                                                 type="button"
@@ -1429,17 +1317,25 @@ export default function RecoApp() {
                                                 className={optionalHeaderClass}
                                             >
                                                 <span>Optional parameters</span>
-                                                <span className={`text-sm ${subtleTextClass}`}>{albumLbOptionalOpen ? "Hide" : "Show"}</span>
+                                                <span className={`text-sm ${subtleTextClass}`}>
+                                                    {albumLbOptionalOpen ? "Hide" : "Show"}
+                                                </span>
                                             </button>
 
                                             {albumLbOptionalOpen && (
-                                                <div className={`grid gap-4 border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
+                                                <div
+                                                    className={`grid gap-4 border-t px-4 py-4 ${
+                                                        isDark ? "border-[#342d28]" : "border-[#e4d9cb]"
+                                                    }`}
+                                                >
                                                     <div>
                                                         <label className="mb-2 block text-sm font-semibold">Range</label>
                                                         <select
                                                             className={selectClass}
                                                             value={albumLbParams.range}
-                                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, range: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setAlbumLbParams((prev) => ({ ...prev, range: e.target.value }))
+                                                            }
                                                         >
                                                             {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
                                                                 <option key={option.value} value={option.value}>
@@ -1456,7 +1352,10 @@ export default function RecoApp() {
                                                             min={0}
                                                             value={albumLbParams.min_listen}
                                                             onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, min_listen: Number(e.target.value) }))
+                                                                setAlbumLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    min_listen: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1467,7 +1366,9 @@ export default function RecoApp() {
                                                         <select
                                                             className={selectClass}
                                                             value={albumLbParams.blacklist}
-                                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, blacklist: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setAlbumLbParams((prev) => ({ ...prev, blacklist: e.target.value }))
+                                                            }
                                                         >
                                                             <option value="">No blacklist range</option>
                                                             {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
@@ -1485,7 +1386,10 @@ export default function RecoApp() {
                                                             min={0}
                                                             value={albumLbParams.blacklist_min}
                                                             onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, blacklist_min: Number(e.target.value) }))
+                                                                setAlbumLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    blacklist_min: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1499,7 +1403,10 @@ export default function RecoApp() {
                                                             max={100}
                                                             value={albumLbParams.max_results}
                                                             onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, max_results: Number(e.target.value) }))
+                                                                setAlbumLbParams((prev) => ({
+                                                                    ...prev,
+                                                                    max_results: Number(e.target.value),
+                                                                }))
                                                             }
                                                             className={inputClass}
                                                         />
@@ -1511,7 +1418,9 @@ export default function RecoApp() {
                                                             className={inputClass}
                                                             placeholder="Optional ntfy URL..."
                                                             value={albumLbParams.ntfy_url}
-                                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setAlbumLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
+                                                            }
                                                         />
                                                     </div>
 
@@ -1521,205 +1430,367 @@ export default function RecoApp() {
                                                             className={inputClass}
                                                             placeholder="Optional ntfy topic..."
                                                             value={albumLbParams.ntfy_topic}
-                                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))}
+                                                            onChange={(e) =>
+                                                                setAlbumLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
+                                                            }
                                                         />
                                                     </div>
                                                 </div>
                                             )}
                                         </div>
-                                    </>
-                                )}
-                            </div>
-
-                            {albumInputMode === "manual" && (
-                                <div className={panelClass}>
-                                    <h3 className="mb-3 text-base font-bold">Selected albums</h3>
-
-                                    {albumSelectedEntries.length === 0 ? (
-                                        <div className={emptyClass}>No selected albums.</div>
-                                    ) : (
-                                        <div className="space-y-2">
-                                            {albumSelectedEntries.map(([id, item]) => (
-                                                <div key={id} className={selectedClass}>
-                                                    <span className="text-sm font-medium">{item.label}</span>
-                                                    <button
-                                                        className={removeBtnClass}
-                                                        onClick={() =>
-                                                            setAlbumSelected((prev) => {
-                                                                const copy = { ...prev };
-                                                                delete copy[id];
-                                                                return copy;
-                                                            })
-                                                        }
-                                                    >
-                                                        ✕
-                                                    </button>
-                                                </div>
-                                            ))}
-                                        </div>
                                     )}
-
-                                    <div className={nestedPanelClass}>
-                                        <button
-                                            type="button"
-                                            onClick={() => setAlbumOptionalOpen((v) => !v)}
-                                            className={optionalHeaderClass}
-                                        >
-                                            <span>Optional parameters</span>
-                                            <span className={`text-sm ${subtleTextClass}`}>{albumOptionalOpen ? "Hide" : "Show"}</span>
-                                        </button>
-
-                                        {albumOptionalOpen && (
-                                            <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
-                                                <label className="block text-sm font-semibold">Blacklist albums</label>
-
-                                                <div className="relative mt-2">
-                                                    <input
-                                                        className={inputClass}
-                                                        placeholder="Search album to blacklist..."
-                                                        value={albumBlacklistQuery}
-                                                        onChange={(e) => setAlbumBlacklistQuery(e.target.value)}
-                                                        onKeyDown={handleAlbumBlacklistEnterSearch}
-                                                        onFocus={() => albumBlacklistSearchResults.length > 0 && setAlbumBlacklistDropdownOpen(true)}
-                                                        onBlur={() => setTimeout(() => setAlbumBlacklistDropdownOpen(false), 150)}
-                                                    />
-
-                                                    {albumBlacklistDropdownOpen && albumBlacklistSearchResults.length > 0 && (
-                                                        <div className={dropdownClass}>
-                                                            {albumBlacklistSearchResults.map((album, idx) => {
-                                                                const id = String(album.release_group_id);
-
-                                                                return (
-                                                                    <button
-                                                                        key={`${id}-${idx}`}
-                                                                        type="button"
-                                                                        className={dropdownItemClass}
-                                                                        onMouseDown={(e) => e.preventDefault()}
-                                                                        onClick={() => {
-                                                                            setAlbumBlacklisted((prev) => ({
-                                                                                ...prev,
-                                                                                [id]: {
-                                                                                    label: formatAlbum(album),
-                                                                                    title: album.title,
-                                                                                    artist: album.artist,
-                                                                                },
-                                                                            }));
-
-                                                                            setAlbumSelected((prev) => {
-                                                                                const copy = { ...prev };
-                                                                                delete copy[id];
-                                                                                return copy;
-                                                                            });
-
-                                                                            setAlbumBlacklistQuery("");
-                                                                            setAlbumBlacklistSearchResults([]);
-                                                                            setAlbumBlacklistDropdownOpen(false);
-                                                                            setAlbumBlacklistHasSearched(false);
-                                                                        }}
-                                                                    >
-                                                                        <div className="text-sm font-medium">{formatAlbum(album)}</div>
-                                                                        {album.disambiguation && (
-                                                                            <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
-                                                                                {album.disambiguation}
-                                                                            </div>
-                                                                        )}
-                                                                    </button>
-                                                                );
-                                                            })}
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                {albumBlacklistHasSearched && !albumBlacklistSearchResults.length && (
-                                                    <div className={`mt-3 ${emptyClass}`}>No album found for blacklist search.</div>
-                                                )}
-
-                                                <div className="mt-4">
-                                                    {albumBlacklistedEntries.length === 0 ? (
-                                                        <div className={emptyClass}>No blacklisted albums.</div>
-                                                    ) : (
-                                                        <div className="space-y-2">
-                                                            {albumBlacklistedEntries.map(([id, item]) => (
-                                                                <div key={id} className={blacklistClass}>
-                                                                    <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
-                                                                        {item.label}
-                                                                    </span>
-                                                                    <button
-                                                                        className={redRemoveBtnClass}
-                                                                        onClick={() =>
-                                                                            setAlbumBlacklisted((prev) => {
-                                                                                const copy = { ...prev };
-                                                                                delete copy[id];
-                                                                                return copy;
-                                                                            })
-                                                                        }
-                                                                    >
-                                                                        ✕
-                                                                    </button>
-                                                                </div>
-                                                            ))}
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
-                                                <input
-                                                    type="number"
-                                                    min={1}
-                                                    max={50}
-                                                    value={albumTopN}
-                                                    onChange={(e) => setAlbumTopN(Number(e.target.value))}
-                                                    className={`${inputClass} mt-2`}
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <button
-                                        className={primaryButtonClass}
-                                        onClick={fetchAlbumRecommendations}
-                                        aria-busy={albumLoading}
-                                        aria-disabled={albumLoading}
-                                    >
-                                        {albumLoading ? (
-                                            <>
-                                                <Spinner />
-                                                Loading...
-                                            </>
-                                        ) : (
-                                            "Get recommendations"
-                                        )}
-                                    </button>
-                                </div>
-                            )}
-
-                            {albumInputMode === "listenbrainz" && (
-                                <div className={panelClass}>
-                                    <button
-                                        className={primaryButtonClass}
-                                        onClick={() => {
-                                            if (albumLoading) return;
-                                            fetchListenBrainzAlbumRecommendations();
-                                        }}
-                                        aria-busy={albumLoading}
-                                        aria-disabled={albumLoading}
-                                    >
-                                        {albumLoading ? (
-                                            <>
-                                                <Spinner />
-                                                Loading...
-                                            </>
-                                        ) : (
-                                            "Get recommendations"
-                                        )}
-                                    </button>
-                                </div>
+                                </>
                             )}
                         </div>
 
-                        <div>{renderAlbumResults()}</div>
+                        {activeTab === "artists" && inputMode === "manual" && (
+                            <div className={panelClass}>
+                                <h3 className="mb-3 text-base font-bold">Selected artists</h3>
+
+                                {artistSelectedEntries.length === 0 ? (
+                                    <div className={emptyClass}>No selected artists.</div>
+                                ) : (
+                                    <div className="space-y-2">
+                                        {artistSelectedEntries.map(([id, item]) => (
+                                            <div key={id} className={selectedClass}>
+                                                <span className="text-sm font-medium">{item.label}</span>
+                                                <button
+                                                    className={removeBtnClass}
+                                                    onClick={() =>
+                                                        setArtistSelected((prev) => {
+                                                            const copy = { ...prev };
+                                                            delete copy[id];
+                                                            return copy;
+                                                        })
+                                                    }
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className={nestedPanelClass}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setArtistOptionalOpen((v) => !v)}
+                                        className={optionalHeaderClass}
+                                    >
+                                        <span>Optional parameters</span>
+                                        <span className={`text-sm ${subtleTextClass}`}>{artistOptionalOpen ? "Hide" : "Show"}</span>
+                                    </button>
+
+                                    {artistOptionalOpen && (
+                                        <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
+                                            <label className="block text-sm font-semibold">Blacklist artists</label>
+
+                                            <div className="relative mt-2">
+                                                <input
+                                                    className={inputClass}
+                                                    placeholder="Search artist to blacklist..."
+                                                    value={artistBlacklistQuery}
+                                                    onChange={(e) => setArtistBlacklistQuery(e.target.value)}
+                                                    onKeyDown={handleArtistBlacklistEnterSearch}
+                                                    onFocus={() =>
+                                                        artistBlacklistSearchResults.length > 0 && setArtistBlacklistDropdownOpen(true)
+                                                    }
+                                                    onBlur={() => setTimeout(() => setArtistBlacklistDropdownOpen(false), 150)}
+                                                />
+
+                                                {artistBlacklistDropdownOpen && artistBlacklistSearchResults.length > 0 && (
+                                                    <div className={dropdownClass}>
+                                                        {artistBlacklistSearchResults.map((artist, idx) => {
+                                                            const id = String(artist.artist_id);
+
+                                                            return (
+                                                                <button
+                                                                    key={`${id}-${idx}`}
+                                                                    type="button"
+                                                                    className={dropdownItemClass}
+                                                                    onMouseDown={(e) => e.preventDefault()}
+                                                                    onClick={() => {
+                                                                        setArtistBlacklisted((prev) => ({
+                                                                            ...prev,
+                                                                            [id]: {
+                                                                                label: formatArtist(artist),
+                                                                                name: artist.name,
+                                                                            },
+                                                                        }));
+
+                                                                        setArtistSelected((prev) => {
+                                                                            const copy = { ...prev };
+                                                                            delete copy[id];
+                                                                            return copy;
+                                                                        });
+
+                                                                        setArtistBlacklistQuery("");
+                                                                        setArtistBlacklistSearchResults([]);
+                                                                        setArtistBlacklistDropdownOpen(false);
+                                                                        setArtistBlacklistHasSearched(false);
+                                                                    }}
+                                                                >
+                                                                    <div className="text-sm font-medium">{artist.name ?? "Unknown artist"}</div>
+                                                                    {artist.disambiguation && (
+                                                                        <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
+                                                                            {artist.disambiguation}
+                                                                        </div>
+                                                                    )}
+                                                                </button>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {artistBlacklistHasSearched && !artistBlacklistSearchResults.length && (
+                                                <div className={`mt-3 ${emptyClass}`}>No artist found for blacklist search.</div>
+                                            )}
+
+                                            <div className="mt-4">
+                                                {artistBlacklistedEntries.length === 0 ? (
+                                                    <div className={emptyClass}>No blacklisted artists.</div>
+                                                ) : (
+                                                    <div className="space-y-2">
+                                                        {artistBlacklistedEntries.map(([id, item]) => (
+                                                            <div key={id} className={blacklistClass}>
+                                                                <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
+                                                                    {item.label}
+                                                                </span>
+                                                                <button
+                                                                    className={redRemoveBtnClass}
+                                                                    onClick={() =>
+                                                                        setArtistBlacklisted((prev) => {
+                                                                            const copy = { ...prev };
+                                                                            delete copy[id];
+                                                                            return copy;
+                                                                        })
+                                                                    }
+                                                                >
+                                                                    ✕
+                                                                </button>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
+                                            <input
+                                                type="number"
+                                                min={1}
+                                                max={50}
+                                                value={artistTopN}
+                                                onChange={(e) => setArtistTopN(Number(e.target.value))}
+                                                className={`${inputClass} mt-2`}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={primaryButtonClass}
+                                    onClick={fetchArtistRecommendations}
+                                    aria-busy={artistLoading}
+                                    aria-disabled={artistLoading}
+                                >
+                                    {renderThinking(artistLoading)}
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "artists" && inputMode === "listenbrainz" && (
+                            <div className={panelClass}>
+                                <button
+                                    className={primaryButtonClass}
+                                    onClick={() => {
+                                        if (artistLoading) return;
+                                        fetchListenBrainzArtistRecommendations();
+                                    }}
+                                    aria-busy={artistLoading}
+                                    aria-disabled={artistLoading}
+                                >
+                                    {renderThinking(artistLoading)}
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "albums" && inputMode === "manual" && (
+                            <div className={panelClass}>
+                                <h3 className="mb-3 text-base font-bold">Selected albums</h3>
+
+                                {albumSelectedEntries.length === 0 ? (
+                                    <div className={emptyClass}>No selected albums.</div>
+                                ) : (
+                                    <div className="space-y-2">
+                                        {albumSelectedEntries.map(([id, item]) => (
+                                            <div key={id} className={selectedClass}>
+                                                <span className="text-sm font-medium">{item.label}</span>
+                                                <button
+                                                    className={removeBtnClass}
+                                                    onClick={() =>
+                                                        setAlbumSelected((prev) => {
+                                                            const copy = { ...prev };
+                                                            delete copy[id];
+                                                            return copy;
+                                                        })
+                                                    }
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className={nestedPanelClass}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setAlbumOptionalOpen((v) => !v)}
+                                        className={optionalHeaderClass}
+                                    >
+                                        <span>Optional parameters</span>
+                                        <span className={`text-sm ${subtleTextClass}`}>{albumOptionalOpen ? "Hide" : "Show"}</span>
+                                    </button>
+
+                                    {albumOptionalOpen && (
+                                        <div className={`border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
+                                            <label className="block text-sm font-semibold">Blacklist albums</label>
+
+                                            <div className="relative mt-2">
+                                                <input
+                                                    className={inputClass}
+                                                    placeholder="Search album to blacklist..."
+                                                    value={albumBlacklistQuery}
+                                                    onChange={(e) => setAlbumBlacklistQuery(e.target.value)}
+                                                    onKeyDown={handleAlbumBlacklistEnterSearch}
+                                                    onFocus={() =>
+                                                        albumBlacklistSearchResults.length > 0 && setAlbumBlacklistDropdownOpen(true)
+                                                    }
+                                                    onBlur={() => setTimeout(() => setAlbumBlacklistDropdownOpen(false), 150)}
+                                                />
+
+                                                {albumBlacklistDropdownOpen && albumBlacklistSearchResults.length > 0 && (
+                                                    <div className={dropdownClass}>
+                                                        {albumBlacklistSearchResults.map((album, idx) => {
+                                                            const id = String(album.release_group_id);
+
+                                                            return (
+                                                                <button
+                                                                    key={`${id}-${idx}`}
+                                                                    type="button"
+                                                                    className={dropdownItemClass}
+                                                                    onMouseDown={(e) => e.preventDefault()}
+                                                                    onClick={() => {
+                                                                        setAlbumBlacklisted((prev) => ({
+                                                                            ...prev,
+                                                                            [id]: {
+                                                                                label: formatAlbum(album),
+                                                                                title: album.title,
+                                                                                artist: album.artist,
+                                                                            },
+                                                                        }));
+
+                                                                        setAlbumSelected((prev) => {
+                                                                            const copy = { ...prev };
+                                                                            delete copy[id];
+                                                                            return copy;
+                                                                        });
+
+                                                                        setAlbumBlacklistQuery("");
+                                                                        setAlbumBlacklistSearchResults([]);
+                                                                        setAlbumBlacklistDropdownOpen(false);
+                                                                        setAlbumBlacklistHasSearched(false);
+                                                                    }}
+                                                                >
+                                                                    <div className="text-sm font-medium">{formatAlbum(album)}</div>
+                                                                    {album.disambiguation && (
+                                                                        <div className={`mt-0.5 text-xs ${dropdownMetaClass}`}>
+                                                                            {album.disambiguation}
+                                                                        </div>
+                                                                    )}
+                                                                </button>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {albumBlacklistHasSearched && !albumBlacklistSearchResults.length && (
+                                                <div className={`mt-3 ${emptyClass}`}>No album found for blacklist search.</div>
+                                            )}
+
+                                            <div className="mt-4">
+                                                {albumBlacklistedEntries.length === 0 ? (
+                                                    <div className={emptyClass}>No blacklisted albums.</div>
+                                                ) : (
+                                                    <div className="space-y-2">
+                                                        {albumBlacklistedEntries.map(([id, item]) => (
+                                                            <div key={id} className={blacklistClass}>
+                                                                <span className={`text-sm font-medium ${isDark ? "text-[#efc1b5]" : "text-[#924d3d]"}`}>
+                                                                    {item.label}
+                                                                </span>
+                                                                <button
+                                                                    className={redRemoveBtnClass}
+                                                                    onClick={() =>
+                                                                        setAlbumBlacklisted((prev) => {
+                                                                            const copy = { ...prev };
+                                                                            delete copy[id];
+                                                                            return copy;
+                                                                        })
+                                                                    }
+                                                                >
+                                                                    ✕
+                                                                </button>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
+                                            <input
+                                                type="number"
+                                                min={1}
+                                                max={50}
+                                                value={albumTopN}
+                                                onChange={(e) => setAlbumTopN(Number(e.target.value))}
+                                                className={`${inputClass} mt-2`}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={primaryButtonClass}
+                                    onClick={fetchAlbumRecommendations}
+                                    aria-busy={albumLoading}
+                                    aria-disabled={albumLoading}
+                                >
+                                    {renderThinking(albumLoading)}
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "albums" && inputMode === "listenbrainz" && (
+                            <div className={panelClass}>
+                                <button
+                                    className={primaryButtonClass}
+                                    onClick={() => {
+                                        if (albumLoading) return;
+                                        fetchListenBrainzAlbumRecommendations();
+                                    }}
+                                    aria-busy={albumLoading}
+                                    aria-disabled={albumLoading}
+                                >
+                                    {renderThinking(albumLoading)}
+                                </button>
+                            </div>
+                        )}
                     </div>
-                )}
+
+                    <div>{activeTab === "artists" ? renderArtistResults() : renderAlbumResults()}</div>
+                </div>
             </div>
         </main>
     );
