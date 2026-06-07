@@ -1312,7 +1312,7 @@ export default function RecoApp() {
                                                 Loading...
                                             </>
                                         ) : (
-                                            "Predict from profile"
+                                            "Get recommendations"
                                         )}
                                     </button>
                                 </div>
@@ -1710,7 +1710,7 @@ export default function RecoApp() {
                                                 Loading...
                                             </>
                                         ) : (
-                                            "Predict from profile"
+                                            "Get recommendations"
                                         )}
                                     </button>
                                 </div>
