@@ -6,6 +6,12 @@ A small recommendation web app for exploring artist and album recommendations wi
 
 The interface supports both artist and album flows, light/dark mode, blacklist controls, optional parameters, and recommendation cards with MusicBrainz links when available.
 
+## Backend requirement
+
+This frontend requires the backend API project to run correctly. Start the backend separately before launching the frontend, and make sure the frontend `API_URL` points to that backend service.
+
+Backend project: [rec_o](https://github.com/GuerillaUmNeon/rec_o)
+
 ## Features
 
 - Artist and album recommendation tabs.
