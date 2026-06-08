@@ -352,7 +352,7 @@ export default function RecoApp() {
     const activeLbOptionalOpen = activeTab === "artists" ? artistLbOptionalOpen : albumLbOptionalOpen;
     const setActiveLbOptionalOpen =
         activeTab === "artists" ? setArtistLbOptionalOpen : setAlbumLbOptionalOpen;
-
+    const lbEntityLabel = activeTab === "artists" ? "artists" : "albums";
     useEffect(() => {
         setMounted(true);
 
@@ -1355,7 +1355,9 @@ export default function RecoApp() {
                                                 </div>
 
                                                 <div>
-                                                    <label className="mb-2 block text-sm font-semibold">Blacklist range</label>
+                                                    <label className="mb-2 block text-sm font-semibold">
+                                                        Blacklist {lbEntityLabel} listened in
+                                                    </label>
                                                     <select
                                                         className={selectClass}
                                                         value={activeLbParams.blacklist}
@@ -1373,7 +1375,7 @@ export default function RecoApp() {
                                                 </div>
 
                                                 <div>
-                                                    <label className="mb-2 block text-sm font-semibold">Blacklist minimum</label>
+                                                    <label className="mb-2 block text-sm font-semibold">Blacklist minimum listen count</label>
                                                     <input
                                                         type="number"
                                                         min={0}
@@ -1390,7 +1392,7 @@ export default function RecoApp() {
                                                 </div>
 
                                                 <div>
-                                                    <label className="mb-2 block text-sm font-semibold">Maximum results</label>
+                                                    <label className="mb-2 block text-sm font-semibold">Number of recommendations</label>
                                                     <input
                                                         type="number"
                                                         min={NUMBER_INPUT_MIN_COUNT}
