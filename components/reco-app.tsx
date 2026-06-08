@@ -5,9 +5,55 @@ import { useEffect, useMemo, useState } from "react";
 const MAX_REQUESTS = 5;
 const WINDOW_SECONDS = 60;
 const SEARCH_DEBOUNCE_MS = 1000;
+const NUMBER_INPUT_MAX = 50;
+const NUMBER_INPUT_MIN_COUNT = 1;
+
+function clampNumberInput(raw: string, min: number): number {
+    const value = Number(raw);
+    if (!Number.isFinite(value)) return min;
+    return Math.min(NUMBER_INPUT_MAX, Math.max(min, Math.trunc(value)));
+}
+
+function clampRecommendationCount(raw: string): number {
+    return clampNumberInput(raw, NUMBER_INPUT_MIN_COUNT);
+}
+
+type ListenBrainzParams = {
+    username: string;
+    token: string;
+    range: string;
+    min_listen: number;
+    blacklist: string;
+    blacklist_min: number;
+    max_results: number;
+    ntfy_url: string;
+    ntfy_topic: string;
+};
+
+function updateLbMinListen(params: ListenBrainzParams, raw: string): ListenBrainzParams {
+    const max_results = clampRecommendationCount(String(params.max_results));
+    const min_listen = Math.min(clampNumberInput(raw, 0), max_results);
+    return { ...params, max_results, min_listen };
+}
+
+function updateLbBlacklistMin(params: ListenBrainzParams, raw: string): ListenBrainzParams {
+    const max_results = clampRecommendationCount(String(params.max_results));
+    const blacklist_min = Math.min(clampNumberInput(raw, 0), max_results);
+    return { ...params, max_results, blacklist_min };
+}
+
+function updateLbMaxResults(params: ListenBrainzParams, raw: string): ListenBrainzParams {
+    const max_results = clampRecommendationCount(raw);
+    return {
+        ...params,
+        max_results,
+        min_listen: Math.min(params.min_listen, max_results),
+        blacklist_min: Math.min(params.blacklist_min, max_results),
+    };
+}
 
 const LISTENBRAINZ_RANGE_OPTIONS = [
-    { label: "This week", value: "this_week" },
+    /*{ label: "This week", value: "this_week" },*/
     { label: "This month", value: "this_month" },
     { label: "This year", value: "this_year" },
     { label: "Last week", value: "week" },
@@ -163,18 +209,6 @@ type AlbumPredictRow = {
     length?: number | string | null;
     tracks?: number | string | null;
     urls?: UrlRow[];
-};
-
-type ListenBrainzParams = {
-    username: string;
-    token: string;
-    range: string;
-    min_listen: number;
-    blacklist: string;
-    blacklist_min: number;
-    max_results: number;
-    ntfy_url: string;
-    ntfy_topic: string;
 };
 
 function formatArtist(item: ArtistSearchRow) {
@@ -1287,12 +1321,13 @@ export default function RecoApp() {
                                                     <input
                                                         type="number"
                                                         min={0}
+                                                        max={activeLbParams.max_results}
                                                         value={activeLbParams.min_listen}
                                                         onChange={(e) =>
-                                                            setActiveLbParams((prev) => ({
-                                                                ...prev,
-                                                                min_listen: Number(e.target.value),
-                                                            }))
+                                                            setActiveLbParams((prev) => updateLbMinListen(prev, e.target.value))
+                                                        }
+                                                        onBlur={(e) =>
+                                                            setActiveLbParams((prev) => updateLbMinListen(prev, e.target.value))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1321,12 +1356,13 @@ export default function RecoApp() {
                                                     <input
                                                         type="number"
                                                         min={0}
+                                                        max={activeLbParams.max_results}
                                                         value={activeLbParams.blacklist_min}
                                                         onChange={(e) =>
-                                                            setActiveLbParams((prev) => ({
-                                                                ...prev,
-                                                                blacklist_min: Number(e.target.value),
-                                                            }))
+                                                            setActiveLbParams((prev) => updateLbBlacklistMin(prev, e.target.value))
+                                                        }
+                                                        onBlur={(e) =>
+                                                            setActiveLbParams((prev) => updateLbBlacklistMin(prev, e.target.value))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1336,14 +1372,14 @@ export default function RecoApp() {
                                                     <label className="mb-2 block text-sm font-semibold">Maximum results</label>
                                                     <input
                                                         type="number"
-                                                        min={1}
-                                                        max={100}
+                                                        min={NUMBER_INPUT_MIN_COUNT}
+                                                        max={NUMBER_INPUT_MAX}
                                                         value={activeLbParams.max_results}
                                                         onChange={(e) =>
-                                                            setActiveLbParams((prev) => ({
-                                                                ...prev,
-                                                                max_results: Number(e.target.value),
-                                                            }))
+                                                            setActiveLbParams((prev) => updateLbMaxResults(prev, e.target.value))
+                                                        }
+                                                        onBlur={(e) =>
+                                                            setActiveLbParams((prev) => updateLbMaxResults(prev, e.target.value))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1514,10 +1550,11 @@ export default function RecoApp() {
                                             <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
                                             <input
                                                 type="number"
-                                                min={1}
-                                                max={50}
+                                                min={NUMBER_INPUT_MIN_COUNT}
+                                                max={NUMBER_INPUT_MAX}
                                                 value={artistTopN}
-                                                onChange={(e) => setArtistTopN(Number(e.target.value))}
+                                                onChange={(e) => setArtistTopN(clampRecommendationCount(e.target.value))}
+                                                onBlur={(e) => setArtistTopN(clampRecommendationCount(e.target.value))}
                                                 className={`${inputClass} mt-2`}
                                             />
                                         </div>
@@ -1687,10 +1724,11 @@ export default function RecoApp() {
                                             <label className="mt-5 block text-sm font-semibold">Number of recommendations</label>
                                             <input
                                                 type="number"
-                                                min={1}
-                                                max={50}
+                                                min={NUMBER_INPUT_MIN_COUNT}
+                                                max={NUMBER_INPUT_MAX}
                                                 value={albumTopN}
-                                                onChange={(e) => setAlbumTopN(Number(e.target.value))}
+                                                onChange={(e) => setAlbumTopN(clampRecommendationCount(e.target.value))}
+                                                onBlur={(e) => setAlbumTopN(clampRecommendationCount(e.target.value))}
                                                 className={`${inputClass} mt-2`}
                                             />
                                         </div>
