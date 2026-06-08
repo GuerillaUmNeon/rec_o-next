@@ -133,6 +133,8 @@ type AlbumPredictRow = {
 };
 
 type ListenBrainzParams = {
+    username: string;
+    token: string;
     range: string;
     min_listen: number;
     blacklist: string;
@@ -239,6 +241,8 @@ export default function RecoApp() {
     const [albumLbOptionalOpen, setAlbumLbOptionalOpen] = useState(false);
 
     const [artistLbParams, setArtistLbParams] = useState<ListenBrainzParams>({
+        username: "",
+        token: "",
         range: "week",
         min_listen: 5,
         blacklist: "",
@@ -249,6 +253,8 @@ export default function RecoApp() {
     });
 
     const [albumLbParams, setAlbumLbParams] = useState<ListenBrainzParams>({
+        username: "",
+        token: "",
         range: "week",
         min_listen: 5,
         blacklist: "",
@@ -618,8 +624,13 @@ export default function RecoApp() {
     }
 
     async function fetchListenBrainzArtistRecommendations() {
-        if (!listenBrainzUsername.trim()) {
+        if (!artistLbParams.username.trim()) {
             alert("Enter a ListenBrainz username.");
+            return;
+        }
+
+        if (!artistLbParams.token.trim()) {
+            alert("Enter a ListenBrainz token.");
             return;
         }
 
@@ -636,7 +647,8 @@ export default function RecoApp() {
 
         try {
             const payload = {
-                username: listenBrainzUsername.trim(),
+                username: artistLbParams.username.trim(),
+                token: artistLbParams.token.trim(),
                 range: artistLbParams.range,
                 min_listen: artistLbParams.min_listen,
                 blacklist: artistLbParams.blacklist.trim() || null,
@@ -665,8 +677,13 @@ export default function RecoApp() {
     }
 
     async function fetchListenBrainzAlbumRecommendations() {
-        if (!listenBrainzUsername.trim()) {
+        if (!albumLbParams.username.trim()) {
             alert("Enter a ListenBrainz username.");
+            return;
+        }
+
+        if (!albumLbParams.token.trim()) {
+            alert("Enter a ListenBrainz token.");
             return;
         }
 
@@ -683,7 +700,8 @@ export default function RecoApp() {
 
         try {
             const payload = {
-                username: listenBrainzUsername.trim(),
+                username: albumLbParams.username.trim(),
+                token: albumLbParams.token.trim(),
                 range: albumLbParams.range,
                 min_listen: albumLbParams.min_listen,
                 blacklist: albumLbParams.blacklist.trim() || null,
@@ -1174,271 +1192,126 @@ export default function RecoApp() {
                                     <input
                                         className={inputClass}
                                         placeholder="Enter a ListenBrainz username..."
-                                        value={listenBrainzUsername}
-                                        onChange={(e) => setListenBrainzUsername(e.target.value)}
+                                        value={albumLbParams.username}
+                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, username: e.target.value }))}
                                     />
 
-                                    {activeTab === "artists" && (
-                                        <div className={nestedPanelClass}>
-                                            <button
-                                                type="button"
-                                                onClick={() => setArtistLbOptionalOpen((v) => !v)}
-                                                className={optionalHeaderClass}
-                                            >
-                                                <span>Optional parameters</span>
-                                                <span className={`text-sm ${subtleTextClass}`}>
-                                                    {artistLbOptionalOpen ? "Hide" : "Show"}
-                                                </span>
-                                            </button>
+                                    <div className="mt-4">
+                                        <label className="mb-2 block text-sm font-semibold">Token</label>
+                                        <input
+                                            type="password"
+                                            className={inputClass}
+                                            placeholder="Enter your ListenBrainz token..."
+                                            value={albumLbParams.token}
+                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, token: e.target.value }))}
+                                        />
+                                    </div>
 
-                                            {artistLbOptionalOpen && (
-                                                <div
-                                                    className={`grid gap-4 border-t px-4 py-4 ${
-                                                        isDark ? "border-[#342d28]" : "border-[#e4d9cb]"
-                                                    }`}
-                                                >
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Range</label>
-                                                        <select
-                                                            className={selectClass}
-                                                            value={artistLbParams.range}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, range: e.target.value }))
-                                                            }
-                                                        >
-                                                            {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
-                                                                <option key={option.value} value={option.value}>
-                                                                    {option.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                    </div>
+                                    <div className={nestedPanelClass}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setAlbumLbOptionalOpen((v) => !v)}
+                                            className={optionalHeaderClass}
+                                        >
+                                            <span>Optional parameters</span>
+                                            <span className={`text-sm ${subtleTextClass}`}>{albumLbOptionalOpen ? "Hide" : "Show"}</span>
+                                        </button>
 
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Minimum listen count</label>
-                                                        <input
-                                                            type="number"
-                                                            min={0}
-                                                            value={artistLbParams.min_listen}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    min_listen: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Blacklist range</label>
-                                                        <select
-                                                            className={selectClass}
-                                                            value={artistLbParams.blacklist}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, blacklist: e.target.value }))
-                                                            }
-                                                        >
-                                                            <option value="">No blacklist range</option>
-                                                            {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
-                                                                <option key={option.value} value={option.value}>
-                                                                    {option.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Blacklist minimum</label>
-                                                        <input
-                                                            type="number"
-                                                            min={0}
-                                                            value={artistLbParams.blacklist_min}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    blacklist_min: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Maximum results</label>
-                                                        <input
-                                                            type="number"
-                                                            min={1}
-                                                            max={100}
-                                                            value={artistLbParams.max_results}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    max_results: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">ntfy URL</label>
-                                                        <input
-                                                            className={inputClass}
-                                                            placeholder="Optional ntfy URL..."
-                                                            value={artistLbParams.ntfy_url}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
-                                                            }
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">ntfy topic</label>
-                                                        <input
-                                                            className={inputClass}
-                                                            placeholder="Optional ntfy topic..."
-                                                            value={artistLbParams.ntfy_topic}
-                                                            onChange={(e) =>
-                                                                setArtistLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
-                                                            }
-                                                        />
-                                                    </div>
+                                        {albumLbOptionalOpen && (
+                                            <div className={`grid gap-4 border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">Range</label>
+                                                    <select
+                                                        className={selectClass}
+                                                        value={albumLbParams.range}
+                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, range: e.target.value }))}
+                                                    >
+                                                        {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
+                                                            <option key={option.value} value={option.value}>
+                                                                {option.label}
+                                                            </option>
+                                                        ))}
+                                                    </select>
                                                 </div>
-                                            )}
-                                        </div>
-                                    )}
 
-                                    {activeTab === "albums" && (
-                                        <div className={nestedPanelClass}>
-                                            <button
-                                                type="button"
-                                                onClick={() => setAlbumLbOptionalOpen((v) => !v)}
-                                                className={optionalHeaderClass}
-                                            >
-                                                <span>Optional parameters</span>
-                                                <span className={`text-sm ${subtleTextClass}`}>
-                                                    {albumLbOptionalOpen ? "Hide" : "Show"}
-                                                </span>
-                                            </button>
-
-                                            {albumLbOptionalOpen && (
-                                                <div
-                                                    className={`grid gap-4 border-t px-4 py-4 ${
-                                                        isDark ? "border-[#342d28]" : "border-[#e4d9cb]"
-                                                    }`}
-                                                >
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Range</label>
-                                                        <select
-                                                            className={selectClass}
-                                                            value={albumLbParams.range}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, range: e.target.value }))
-                                                            }
-                                                        >
-                                                            {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
-                                                                <option key={option.value} value={option.value}>
-                                                                    {option.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Minimum listen count</label>
-                                                        <input
-                                                            type="number"
-                                                            min={0}
-                                                            value={albumLbParams.min_listen}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    min_listen: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Blacklist range</label>
-                                                        <select
-                                                            className={selectClass}
-                                                            value={albumLbParams.blacklist}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, blacklist: e.target.value }))
-                                                            }
-                                                        >
-                                                            <option value="">No blacklist range</option>
-                                                            {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
-                                                                <option key={option.value} value={option.value}>
-                                                                    {option.label}
-                                                                </option>
-                                                            ))}
-                                                        </select>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Blacklist minimum</label>
-                                                        <input
-                                                            type="number"
-                                                            min={0}
-                                                            value={albumLbParams.blacklist_min}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    blacklist_min: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">Maximum results</label>
-                                                        <input
-                                                            type="number"
-                                                            min={1}
-                                                            max={100}
-                                                            value={albumLbParams.max_results}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({
-                                                                    ...prev,
-                                                                    max_results: Number(e.target.value),
-                                                                }))
-                                                            }
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">ntfy URL</label>
-                                                        <input
-                                                            className={inputClass}
-                                                            placeholder="Optional ntfy URL..."
-                                                            value={albumLbParams.ntfy_url}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
-                                                            }
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-sm font-semibold">ntfy topic</label>
-                                                        <input
-                                                            className={inputClass}
-                                                            placeholder="Optional ntfy topic..."
-                                                            value={albumLbParams.ntfy_topic}
-                                                            onChange={(e) =>
-                                                                setAlbumLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
-                                                            }
-                                                        />
-                                                    </div>
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">Minimum listen count</label>
+                                                    <input
+                                                        type="number"
+                                                        min={0}
+                                                        value={albumLbParams.min_listen}
+                                                        onChange={(e) =>
+                                                            setAlbumLbParams((prev) => ({ ...prev, min_listen: Number(e.target.value) }))
+                                                        }
+                                                        className={inputClass}
+                                                    />
                                                 </div>
-                                            )}
-                                        </div>
-                                    )}
+
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">Blacklist range</label>
+                                                    <select
+                                                        className={selectClass}
+                                                        value={albumLbParams.blacklist}
+                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, blacklist: e.target.value }))}
+                                                    >
+                                                        <option value="">No blacklist range</option>
+                                                        {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
+                                                            <option key={option.value} value={option.value}>
+                                                                {option.label}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">Blacklist minimum</label>
+                                                    <input
+                                                        type="number"
+                                                        min={0}
+                                                        value={albumLbParams.blacklist_min}
+                                                        onChange={(e) =>
+                                                            setAlbumLbParams((prev) => ({ ...prev, blacklist_min: Number(e.target.value) }))
+                                                        }
+                                                        className={inputClass}
+                                                    />
+                                                </div>
+
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">Maximum results</label>
+                                                    <input
+                                                        type="number"
+                                                        min={1}
+                                                        max={100}
+                                                        value={albumLbParams.max_results}
+                                                        onChange={(e) =>
+                                                            setAlbumLbParams((prev) => ({ ...prev, max_results: Number(e.target.value) }))
+                                                        }
+                                                        className={inputClass}
+                                                    />
+                                                </div>
+
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">ntfy URL</label>
+                                                    <input
+                                                        className={inputClass}
+                                                        placeholder="Optional ntfy URL..."
+                                                        value={albumLbParams.ntfy_url}
+                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))}
+                                                    />
+                                                </div>
+
+                                                <div>
+                                                    <label className="mb-2 block text-sm font-semibold">ntfy topic</label>
+                                                    <input
+                                                        className={inputClass}
+                                                        placeholder="Optional ntfy topic..."
+                                                        value={albumLbParams.ntfy_topic}
+                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))}
+                                                    />
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
                                 </>
                             )}
                         </div>
