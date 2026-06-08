@@ -25,8 +25,10 @@ function BrainLoader({ className = "h-4 w-4" }: { className?: string }) {
                 className="brain-loader h-full w-full"
                 aria-hidden="true"
             >
-            <g fill="currentColor" fillRule="evenodd">
-                <path className="st0" d="M502.472,256.833c-6.491-61.075-40.69-110.46-86.082-144.101c-45.887-34.04-103.296-52.724-157.675-52.76
+                <g fill="currentColor" fillRule="evenodd">
+                    <path
+                        className="st0"
+                        d="M502.472,256.833c-6.491-61.075-40.69-110.46-86.082-144.101c-45.887-34.04-103.296-52.724-157.675-52.76
                     c-56.443,0.009-91.262,7.173-114.312,17.082c-22.776,9.644-33.774,22.98-39.813,30.843c-24.68,4.029-49.262,18.348-68.77,38.697
                     C15.107,168.343,0.054,197.423,0,229.381c0,34.97,8.112,64.52,24.299,86.498c14.354,19.596,35.288,32.472,60.207,37.148
                     c1.638,9.456,5.56,20.003,13.672,29.647c8.412,10.06,19.888,17.383,33.454,22.032c13.584,4.675,29.329,6.836,47.234,6.853h75.084
@@ -44,45 +46,76 @@ function BrainLoader({ className = "h-4 w-4" }: { className?: string }) {
                     c-0.054-24.422,11.874-48.474,29.443-66.875c17.463-18.454,40.46-30.674,59.419-32.463l4.348-0.452l2.966-3.206
                     c1.328-1.452,2.382-2.851,3.294-4.002c5.986-7.474,12.114-15.806,31.002-24.139c18.845-8.156,50.652-15.222,105.174-15.213
                     c49.076-0.036,102.278,17.232,143.932,48.217c41.726,31.046,71.78,75.153,77.094,129.578l0.203,2.098l0.922,1.887
-                    c4.844,9.776,8.094,23.608,8.066,38.414C488.932,319.776,484.992,337.451,475.862,352.849z"/>
-                <path className="st0" d="M357.042,146.417h24.059c5.172,0,9.378-4.242,9.378-9.573c0-5.215-4.206-9.43-9.378-9.43h-24.059
-                    c-5.331,0-9.555,4.216-9.555,9.43C347.488,142.175,351.711,146.417,357.042,146.417z"/>
-                <path className="st0" d="M244.21,237.307c0,5.287,4.25,9.564,9.501,9.564c5.162,0,9.475-4.276,9.475-9.564v-51.82
+                    c4.844,9.776,8.094,23.608,8.066,38.414C488.932,319.776,484.992,337.451,475.862,352.849z"
+                    />
+                    <path
+                        className="st0"
+                        d="M357.042,146.417h24.059c5.172,0,9.378-4.242,9.378-9.573c0-5.215-4.206-9.43-9.378-9.43h-24.059
+                    c-5.331,0-9.555,4.216-9.555,9.43C347.488,142.175,351.711,146.417,357.042,146.417z"
+                    />
+                    <path
+                        className="st0"
+                        d="M244.21,237.307c0,5.287,4.25,9.564,9.501,9.564c5.162,0,9.475-4.276,9.475-9.564v-51.82
                     c0-2.399,0.709-2.958,0.886-3.179c3.02-2.966,14.274-2.966,22.164-2.966l0.301,0.106h62.226c1.204,0,2.48-0.106,3.906-0.106
                     c5.012-0.221,11.202-0.434,13.796,2.072c1.647,1.611,2.604,5.19,2.604,9.988v31.809v1.416c-0.204,6.544-0.24,17.56,7.128,25.042
                     c2.869,2.958,8.2,6.464,16.896,6.464h48.89c5.136,0,9.352-4.233,9.352-9.555c0-5.198-4.216-9.519-9.352-9.519h-48.89l-3.418-0.806
                     c-1.736-1.797-1.621-8.332-1.621-11.467v-33.385c0-10.307-2.886-18.277-8.394-23.599c-8.484-8.138-20.022-7.801-27.629-7.483
                     c-1.258,0-2.302,0.045-3.268,0.045h-31.364c0.372-2.622,0.372-5.26,0.274-7.633v-27.602c0-5.189-4.268-9.476-9.448-9.476
                     c-5.286,0-9.43,4.286-9.43,9.476v27.752c0,2.222,0,5.738-0.47,6.65c0,0-1.301,0.832-6.314,0.832c-1.442,0-2.992,0-4.684,0
-                    c-12.92-0.16-27.778-0.204-36.615,8.474c-2.887,2.922-6.5,8.208-6.5,16.648V237.307z"/>
-                <path className="st0" d="M213.677,159.709c5.304,0,9.555-4.348,9.555-9.528v-13.594h15.93c5.154,0,9.413-4.268,9.413-9.554
+                    c-12.92-0.16-27.778-0.204-36.615,8.474c-2.887,2.922-6.5,8.208-6.5,16.648V237.307z"
+                    />
+                    <path
+                        className="st0"
+                        d="M213.677,159.709c5.304,0,9.555-4.348,9.555-9.528v-13.594h15.93c5.154,0,9.413-4.268,9.413-9.554
                     c0-5.162-4.259-9.493-9.413-9.493h-15.93v-10.467c0-5.233-4.251-9.528-9.555-9.528c-5.154,0-9.413,4.294-9.413,9.528v43.108
-                    C204.264,155.361,208.523,159.709,213.677,159.709z"/>
-                <path className="st0" d="M110.841,173.682h39.468c6.438-0.229,12.565-0.229,15.452,2.807c2.559,2.498,3.967,8.111,3.967,16.17v37.051
+                    C204.264,155.361,208.523,159.709,213.677,159.709z"
+                    />
+                    <path
+                        className="st0"
+                        d="M110.841,173.682h39.468c6.438-0.229,12.565-0.229,15.452,2.807c2.559,2.498,3.967,8.111,3.967,16.17v37.051
                     c0,5.242,4.233,9.546,9.581,9.546c5.154,0,9.458-4.303,9.458-9.546v-7.882h14.886c5.251,0,9.44-4.277,9.44-9.51
                     c0-5.251-4.188-9.599-9.44-9.599h-14.886v-10.06c0-13.672-3.135-23.351-9.626-29.736c-8.421-8.448-19.8-8.368-28.877-8.288h-39.423
-                    c-5.384,0-9.511,4.312-9.511,9.475C101.33,169.387,105.457,173.682,110.841,173.682z"/>
-                <path className="st0" d="M135.892,229.099c0-5.251-4.365-9.555-9.483-9.555H59.791c-5.26,0-9.555,4.304-9.555,9.555
+                    c-5.384,0-9.511,4.312-9.511,9.475C101.33,169.387,105.457,173.682,110.841,173.682z"
+                    />
+                    <path
+                        className="st0"
+                        d="M135.892,229.099c0-5.251-4.365-9.555-9.483-9.555H59.791c-5.26,0-9.555,4.304-9.555,9.555
                     c0,5.233,4.295,9.528,9.555,9.528h24.148v17.339c0,5.286,4.188,9.519,9.386,9.519c5.402,0,9.59-4.233,9.59-9.519v-17.339h23.494
-                    C131.527,238.627,135.892,234.331,135.892,229.099z"/>
-                <path className="st0" d="M194.576,291.412c1.665,0,3.242,0,4.649,0h76.704c17.498,0,30.772-4.64,39.6-13.884
+                    C131.527,238.627,135.892,234.331,135.892,229.099z"
+                    />
+                    <path
+                        className="st0"
+                        d="M194.576,291.412c1.665,0,3.242,0,4.649,0h76.704c17.498,0,30.772-4.64,39.6-13.884
                     c13.566-14.363,12.619-35.634,11.919-49.687c-0.124-2.683-0.248-5.206-0.248-7.323c0-5.296-4.25-9.51-9.608-9.51
                     c-5.18,0-9.368,4.215-9.368,9.51c0,2.408,0.124,5.171,0.248,8.111c0.584,12.256,1.24,27.337-6.854,35.873
                     c-4.941,5.26-13.682,7.89-25.689,7.89h-76.704c-1.337,0-2.7,0-4.348,0c-15.133-0.23-40.584-0.638-56.753,15.319
                     c-9.068,8.944-13.681,21.545-13.681,37.396c0,5.153,4.17,9.52,9.484,9.52c5.18,0,9.51-4.366,9.51-9.52
-                    c0-10.768,2.594-18.579,8.049-23.918C161.935,290.934,181.612,291.235,194.576,291.412z"/>
-                <path className="st0" d="M323.96,332.616c0-5.162-4.171-9.502-9.475-9.502H194.107c-5.19,0-9.538,4.34-9.538,9.502
+                    c0-10.768,2.594-18.579,8.049-23.918C161.935,290.934,181.612,291.235,194.576,291.412z"
+                    />
+                    <path
+                        className="st0"
+                        d="M323.96,332.616c0-5.162-4.171-9.502-9.475-9.502H194.107c-5.19,0-9.538,4.34-9.538,9.502
                     c0,5.268,4.348,9.519,9.538,9.519h36.81v18.985c0,5.323,4.225,9.502,9.458,9.502c5.251,0,9.493-4.179,9.493-9.502v-18.985h64.617
-                    C319.788,342.135,323.96,337.884,323.96,332.616z"/>
-                <path className="st0" d="M377.887,370.065h-4.471v-17.693c0-5.384-4.18-9.528-9.475-9.528c-5.26,0-9.502,4.145-9.502,9.528v17.693
+                    C319.788,342.135,323.96,337.884,323.96,332.616z"
+                    />
+                    <path
+                        className="st0"
+                        d="M377.887,370.065h-4.471v-17.693c0-5.384-4.18-9.528-9.475-9.528c-5.26,0-9.502,4.145-9.502,9.528v17.693
                     h-32.941c-5.242,0-9.502,4.241-9.502,9.528c0,5.224,4.26,9.448,9.502,9.448h56.39c5.208,0,9.484-4.224,9.484-9.448
-                    C387.371,374.305,383.095,370.065,377.887,370.065z"/>
-                <path className="st0" d="M421.579,323.114v-15.523h3.419c5.357,0,9.599-4.17,9.599-9.43c0-5.251-4.242-9.555-9.599-9.555h-66.459
+                    C387.371,374.305,383.095,370.065,377.887,370.065z"
+                    />
+                    <path
+                        className="st0"
+                        d="M421.579,323.114v-15.523h3.419c5.357,0,9.599-4.17,9.599-9.43c0-5.251-4.242-9.555-9.599-9.555h-66.459
                     c-5.225,0-9.511,4.304-9.511,9.555c0,5.26,4.286,9.43,9.511,9.43h43.983v15.523c0,5.358,4.313,9.502,9.556,9.502
-                    C417.311,332.616,421.579,328.472,421.579,323.114z"/>
-                <path className="st0" d="M451.333,347.909h-24.042c-5.304,0-9.546,4.18-9.546,9.467c0,5.286,4.241,9.43,9.546,9.43h24.042
-                    c5.33,0,9.616-4.144,9.616-9.43C460.95,352.089,456.663,347.909,451.333,347.909z"/>
-            </g>
+                    C417.311,332.616,421.579,328.472,421.579,323.114z"
+                    />
+                    <path
+                        className="st0"
+                        d="M451.333,347.909h-24.042c-5.304,0-9.546,4.18-9.546,9.467c0,5.286,4.241,9.43,9.546,9.43h24.042
+                    c5.33,0,9.616-4.144,9.616-9.43C460.95,352.089,456.663,347.909,451.333,347.909z"
+                    />
+                </g>
             </svg>
         </span>
     );
@@ -268,6 +301,13 @@ export default function RecoApp() {
     const artistBlacklistedEntries = useMemo(() => Object.entries(artistBlacklisted), [artistBlacklisted]);
     const albumSelectedEntries = useMemo(() => Object.entries(albumSelected), [albumSelected]);
     const albumBlacklistedEntries = useMemo(() => Object.entries(albumBlacklisted), [albumBlacklisted]);
+
+    const activeLbParams = activeTab === "artists" ? artistLbParams : albumLbParams;
+    const setActiveLbParams =
+        activeTab === "artists" ? setArtistLbParams : setAlbumLbParams;
+    const activeLbOptionalOpen = activeTab === "artists" ? artistLbOptionalOpen : albumLbOptionalOpen;
+    const setActiveLbOptionalOpen =
+        activeTab === "artists" ? setArtistLbOptionalOpen : setAlbumLbOptionalOpen;
 
     useEffect(() => {
         setMounted(true);
@@ -1192,8 +1232,10 @@ export default function RecoApp() {
                                     <input
                                         className={inputClass}
                                         placeholder="Enter a ListenBrainz username..."
-                                        value={albumLbParams.username}
-                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, username: e.target.value }))}
+                                        value={activeLbParams.username}
+                                        onChange={(e) =>
+                                            setActiveLbParams((prev) => ({ ...prev, username: e.target.value }))
+                                        }
                                     />
 
                                     <div className="mt-4">
@@ -1202,29 +1244,35 @@ export default function RecoApp() {
                                             type="password"
                                             className={inputClass}
                                             placeholder="Enter your ListenBrainz token..."
-                                            value={albumLbParams.token}
-                                            onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, token: e.target.value }))}
+                                            value={activeLbParams.token}
+                                            onChange={(e) =>
+                                                setActiveLbParams((prev) => ({ ...prev, token: e.target.value }))
+                                            }
                                         />
                                     </div>
 
                                     <div className={nestedPanelClass}>
                                         <button
                                             type="button"
-                                            onClick={() => setAlbumLbOptionalOpen((v) => !v)}
+                                            onClick={() => setActiveLbOptionalOpen((v) => !v)}
                                             className={optionalHeaderClass}
                                         >
                                             <span>Optional parameters</span>
-                                            <span className={`text-sm ${subtleTextClass}`}>{albumLbOptionalOpen ? "Hide" : "Show"}</span>
+                                            <span className={`text-sm ${subtleTextClass}`}>
+                                                {activeLbOptionalOpen ? "Hide" : "Show"}
+                                            </span>
                                         </button>
 
-                                        {albumLbOptionalOpen && (
+                                        {activeLbOptionalOpen && (
                                             <div className={`grid gap-4 border-t px-4 py-4 ${isDark ? "border-[#342d28]" : "border-[#e4d9cb]"}`}>
                                                 <div>
                                                     <label className="mb-2 block text-sm font-semibold">Range</label>
                                                     <select
                                                         className={selectClass}
-                                                        value={albumLbParams.range}
-                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, range: e.target.value }))}
+                                                        value={activeLbParams.range}
+                                                        onChange={(e) =>
+                                                            setActiveLbParams((prev) => ({ ...prev, range: e.target.value }))
+                                                        }
                                                     >
                                                         {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
                                                             <option key={option.value} value={option.value}>
@@ -1239,9 +1287,12 @@ export default function RecoApp() {
                                                     <input
                                                         type="number"
                                                         min={0}
-                                                        value={albumLbParams.min_listen}
+                                                        value={activeLbParams.min_listen}
                                                         onChange={(e) =>
-                                                            setAlbumLbParams((prev) => ({ ...prev, min_listen: Number(e.target.value) }))
+                                                            setActiveLbParams((prev) => ({
+                                                                ...prev,
+                                                                min_listen: Number(e.target.value),
+                                                            }))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1251,8 +1302,10 @@ export default function RecoApp() {
                                                     <label className="mb-2 block text-sm font-semibold">Blacklist range</label>
                                                     <select
                                                         className={selectClass}
-                                                        value={albumLbParams.blacklist}
-                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, blacklist: e.target.value }))}
+                                                        value={activeLbParams.blacklist}
+                                                        onChange={(e) =>
+                                                            setActiveLbParams((prev) => ({ ...prev, blacklist: e.target.value }))
+                                                        }
                                                     >
                                                         <option value="">No blacklist range</option>
                                                         {LISTENBRAINZ_RANGE_OPTIONS.map((option) => (
@@ -1268,9 +1321,12 @@ export default function RecoApp() {
                                                     <input
                                                         type="number"
                                                         min={0}
-                                                        value={albumLbParams.blacklist_min}
+                                                        value={activeLbParams.blacklist_min}
                                                         onChange={(e) =>
-                                                            setAlbumLbParams((prev) => ({ ...prev, blacklist_min: Number(e.target.value) }))
+                                                            setActiveLbParams((prev) => ({
+                                                                ...prev,
+                                                                blacklist_min: Number(e.target.value),
+                                                            }))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1282,9 +1338,12 @@ export default function RecoApp() {
                                                         type="number"
                                                         min={1}
                                                         max={100}
-                                                        value={albumLbParams.max_results}
+                                                        value={activeLbParams.max_results}
                                                         onChange={(e) =>
-                                                            setAlbumLbParams((prev) => ({ ...prev, max_results: Number(e.target.value) }))
+                                                            setActiveLbParams((prev) => ({
+                                                                ...prev,
+                                                                max_results: Number(e.target.value),
+                                                            }))
                                                         }
                                                         className={inputClass}
                                                     />
@@ -1295,8 +1354,10 @@ export default function RecoApp() {
                                                     <input
                                                         className={inputClass}
                                                         placeholder="Optional ntfy URL..."
-                                                        value={albumLbParams.ntfy_url}
-                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))}
+                                                        value={activeLbParams.ntfy_url}
+                                                        onChange={(e) =>
+                                                            setActiveLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
+                                                        }
                                                     />
                                                 </div>
 
@@ -1305,8 +1366,10 @@ export default function RecoApp() {
                                                     <input
                                                         className={inputClass}
                                                         placeholder="Optional ntfy topic..."
-                                                        value={albumLbParams.ntfy_topic}
-                                                        onChange={(e) => setAlbumLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))}
+                                                        value={activeLbParams.ntfy_topic}
+                                                        onChange={(e) =>
+                                                            setActiveLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
+                                                        }
                                                     />
                                                 </div>
                                             </div>
