@@ -264,7 +264,7 @@ export default function RecoApp() {
 
     const [activeTab, setActiveTab] = useState<MainTab>("artists");
     const [inputMode, setInputMode] = useState<InputMode>("manual");
-    const [listenBrainzUsername, setListenBrainzUsername] = useState("");
+
 
     const [artistQuery, setArtistQuery] = useState("");
     const [artistSearchResults, setArtistSearchResults] = useState<ArtistSearchRow[]>([]);
