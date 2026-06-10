@@ -1,110 +1,209 @@
 # rec_o
 
-A small recommendation web app for exploring artist and album recommendations with two input modes:
-- **Manual search** for artists or albums.
-- **ListenBrainz profile** lookup for profile-based recommendations.
+A modern web application for exploring music recommendations using artist and album data. Built with Next.js and React, rec_o supports two input modes for generating personalized recommendations.
 
-The interface supports both artist and album flows, light/dark mode, blacklist controls, optional parameters, and recommendation cards with MusicBrainz links when available.
+**Live Demo:** [rec-o-next.vercel.app](https://rec-o-next.vercel.app)
 
-## Backend requirement
+## Overview
 
-This frontend requires the backend API project to run correctly. Start the backend separately before launching the frontend, and make sure the frontend `API_URL` points to that backend service.
+rec_o provides an intuitive interface for music discovery with the following key capabilities:
 
-Backend project: [rec_o](https://github.com/GuerillaUmNeon/rec_o)
+- **Artist & Album Recommendations** – Separate tabs for artist and album-based suggestions
+- **Dual Input Modes** – Manual search or ListenBrainz profile lookups
+- **Blacklist Support** – Exclude items from recommendations
+- **Theme Support** – Light and dark mode
+- **MusicBrainz Integration** – Direct links to artist and album pages
+- **Responsive Design** – Mobile-friendly interface with Tailwind CSS
 
-## Features
+## Project Background
 
-- Artist and album recommendation tabs.
-- Manual search with autocomplete dropdowns.
-- ListenBrainz profile mode with collapsed optional parameters.
-- Blacklist support for manual search.
-- Adjustable recommendation count.
-- Loading state on recommendation requests.
-- MusicBrainz and official website links in results.
+rec_o was created as a **2-week bootcamp project** in data science. It evolved from an initial [Streamlit frontend](https://github.com/GuerillaUmNeon/rec_o-front) that demonstrated the core concept but revealed limitations in scalability and user experience. This Next.js version was built to overcome those constraints and provide a more robust, feature-rich application.
 
-## Environment
+## Tech Stack
 
-Create a `.env.local` file in the project root and copy the values from `.env.local.sample`.
+- **Framework:** [Next.js 16.2.7](https://nextjs.org/) – React framework with API routes and SSR
+- **Language:** [TypeScript 5](https://www.typescriptlang.org/) – Type-safe development
+- **UI Library:** [React 19.2.4](https://react.dev/) – Modern component-based UI
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/) – Utility-first CSS framework
+- **Development:** ESLint 9 for code linting
 
-Example:
+## Architecture
 
-```env
-API_URL="http://127.0.0.1:8000"
-TOKEN_API_KEY="123abc456def"
+```
+rec_o-next/
+├── app/
+│   ├── api/              # API route handlers
+│   ├── layout.tsx        # Root layout and metadata
+│   ├── page.tsx          # Main page entry point
+│   ├── globals.css       # Global styles
+│   └── favicon.ico
+├── components/
+│   └── reco-app.tsx      # Main application component (client-side)
+├── public/               # Static assets
+├── package.json          # Dependencies and scripts
+├── tsconfig.json         # TypeScript configuration
+├── next.config.ts        # Next.js configuration
+├── tailwind.config.ts    # Tailwind CSS configuration
+└── postcss.config.mjs    # PostCSS configuration
+
 ```
 
-### Variables
+## Prerequisites
 
-| Variable | Description |
-|---|---|
-| `API_URL` | Base URL for the backend API server. |
-| `TOKEN_API_KEY` | API key used for authenticated backend requests. |
+- **Node.js** – Latest LTS version recommended
+- **Backend API** – The companion [rec_o backend](https://github.com/GuerillaUmNeon/rec_o) must be running separately
 
-## Getting started
+## Environment Setup
 
-Clone the repository and move into the project folder:
+Create a `.env.local` file in the project root:
+
+```bash
+cp .env.local.sample .env.local
+```
+
+Configure the following variables:
+
+| Variable | Required | Description | Example |
+|----------|----------|-------------|---------|
+| `API_URL` | Yes | Base URL for the backend API server | `http://127.0.0.1:8000` |
+| `TOKEN_API_KEY` | Yes | API key for authenticated requests | `123abc456def` |
+
+## Installation & Development
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/GuerillaUmNeon/rec_o-next.git
 cd rec_o-next
 ```
 
-Install dependencies:
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-Create `.env.local` from `.env.local.sample`, then start the development server:
+### 3. Configure Environment
+
+```bash
+cp .env.local.sample .env.local
+# Edit .env.local with your backend URL and API key
+```
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Start the backend server separately so it is available at the configured `API_URL`.
+The application will be available at `http://localhost:3000`
 
-## Input modes
+### 5. Start Backend Server
 
-### Manual search
+In a separate terminal, start the [rec_o backend](https://github.com/GuerillaUmNeon/rec_o) at the URL specified in `API_URL`.
 
-Use the search box to find artists or albums, select one or more entries, optionally add blacklist items, then click **Get recommendations**.
+## Available Scripts
 
-### ListenBrainz profile
+- `npm run dev` – Start development server with hot reload
+- `npm run build` – Build for production
+- `npm start` – Run production server
+- `npm run lint` – Run ESLint code quality checks
 
-Enter a ListenBrainz username, expand **Optional parameters** if needed, then click **Get recommendations**.
+## Features
 
-Supported optional ListenBrainz parameters:
-- `range`
-- `min_listen`
-- `blacklist`
-- `blacklist_min`
-- `max_results`
-- `ntfy_url`
-- `ntfy_topic`
+### Manual Search Mode
 
-Supported range values:
-- `this_week`
-- `this_month`
-- `this_year`
-- `week`
-- `month`
-- `year`
-- `all_time`
+1. Select **Artist** or **Album** tab
+2. Use the search box to find entries
+3. Select one or more results
+4. (Optional) Add blacklist items to exclude
+5. Click **Get recommendations**
 
-## API routes used by the frontend
+### ListenBrainz Profile Mode
 
-### Manual search
-- `/api/search/artist`
-- `/api/search/album`
-- `/api/predict/artist`
-- `/api/predict/album`
+1. Enter a ListenBrainz username
+2. Expand **Optional parameters** (if needed)
+3. Configure available options:
+   - `range` – Time period for listening history
+   - `min_listen` – Minimum listen count threshold
+   - `blacklist` – Items to exclude
+   - `blacklist_min` – Minimum blacklist listen count
+   - `max_results` – Maximum recommendations to return
+   - `ntfy_url` – Notifications endpoint
+   - `ntfy_topic` – Notifications topic
+4. Click **Get recommendations**
 
-### ListenBrainz profile
-- `/api/listenbrainz/artist`
-- `/api/listenbrainz/album`
+#### Supported Range Values
 
-## Notes
+- `this_week` – Last 7 days
+- `this_month` – Last 30 days
+- `this_year` – Last 365 days
+- `week` – Trailing 7 days from start of period
+- `month` – Trailing 30 days from start of period
+- `year` – Trailing 365 days from start of period
+- `all_time` – Complete listening history
 
-- The ListenBrainz response format is expected to match the recommendation result structure used by manual search.
-- If a ListenBrainz request returns 404, verify that the backend route exists and that the frontend path matches the mounted API prefix.
-- If recommendations do not appear, check browser network requests and backend logs.
+## API Endpoints
+
+The frontend communicates with the backend via the following routes:
+
+### Search & Recommendations (Manual Mode)
+
+- `POST /api/search/artist` – Search for artists
+- `POST /api/search/album` – Search for albums
+- `POST /api/predict/artist` – Get artist recommendations
+- `POST /api/predict/album` – Get album recommendations
+
+### ListenBrainz Lookups (Profile Mode)
+
+- `POST /api/listenbrainz/artist` – Get recommendations from ListenBrainz artist data
+- `POST /api/listenbrainz/album` – Get recommendations from ListenBrainz album data
+
+## Troubleshooting
+
+### Recommendations Not Appearing
+
+- Verify the backend server is running
+- Check that `API_URL` in `.env.local` matches the backend location
+- Open browser DevTools → Network tab to inspect API requests
+- Review backend logs for error messages
+
+### 404 Errors on ListenBrainz Requests
+
+- Confirm the backend route exists
+- Verify the frontend API path matches the backend mount prefix
+- Check that the ListenBrainz username is valid
+- Ensure the backend has ListenBrainz integration enabled
+
+### Search Results Not Loading
+
+- Verify MusicBrainz or equivalent backend search service is running
+- Check API authentication credentials in `.env.local`
+- Inspect backend logs for search service errors
+
+## Recommendation Result Format
+
+The ListenBrainz profile response should match the structure returned by manual search recommendations for consistent rendering.
+
+## Contributors
+
+This project was developed by:
+
+- [@GuerillaUmNeon](https://github.com/GuerillaUmNeon)
+- [@ThomasIsHere](https://github.com/ThomasIsHere)
+- [@cherguia](https://github.com/cherguia)
+- [@BenJ676](https://github.com/BenJ676)
+
+Thank you to all contributors who helped develop this project during the bootcamp!
+
+## Project Links
+
+- **Backend Repository:** [GuerillaUmNeon/rec_o](https://github.com/GuerillaUmNeon/rec_o)
+- **Original Streamlit Frontend:** [GuerillaUmNeon/rec_o-front](https://github.com/GuerillaUmNeon/rec_o-front)
+- **Live Application:** [rec-o-next.vercel.app](https://rec-o-next.vercel.app)
+- **MusicBrainz:** [musicbrainz.org](https://musicbrainz.org/)
+- **ListenBrainz:** [listenbrainz.org](https://listenbrainz.org/)
+
+## License
+
+This project is private. See the repository settings for access details.
