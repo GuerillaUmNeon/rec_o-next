@@ -172,6 +172,7 @@ function BrainLoader({ className = "h-4 w-4" }: { className?: string }) {
 type ThemeMode = "light" | "dark";
 type MainTab = "artists" | "albums";
 type InputMode = "manual" | "listenbrainz";
+type SharedListenBrainzField = "username" | "token" | "ntfy_url" | "ntfy_topic";
 
 type UrlRow = {
     type?: number;
@@ -340,6 +341,11 @@ export default function RecoApp() {
         ntfy_url: "",
         ntfy_topic: "",
     });
+
+    function setSharedLbField(field: SharedListenBrainzField, value: string) {
+        setArtistLbParams((prev) => ({ ...prev, [field]: value }));
+        setAlbumLbParams((prev) => ({ ...prev, [field]: value }));
+    }
 
     const artistSelectedEntries = useMemo(() => Object.entries(artistSelected), [artistSelected]);
     const artistBlacklistedEntries = useMemo(() => Object.entries(artistBlacklisted), [artistBlacklisted]);
@@ -1288,9 +1294,7 @@ export default function RecoApp() {
                                         className={inputClass}
                                         placeholder="Enter a ListenBrainz username..."
                                         value={activeLbParams.username}
-                                        onChange={(e) =>
-                                            setActiveLbParams((prev) => ({ ...prev, username: e.target.value }))
-                                        }
+                                        onChange={(e) => setSharedLbField("username", e.target.value)}
                                     />
 
                                     <div className="mt-4">
@@ -1300,9 +1304,7 @@ export default function RecoApp() {
                                             className={inputClass}
                                             placeholder="Enter your ListenBrainz token..."
                                             value={activeLbParams.token}
-                                            onChange={(e) =>
-                                                setActiveLbParams((prev) => ({ ...prev, token: e.target.value }))
-                                            }
+                                            onChange={(e) => setSharedLbField("token", e.target.value)}
                                         />
                                     </div>
 
@@ -1356,7 +1358,7 @@ export default function RecoApp() {
 
                                                 <div>
                                                     <label className="mb-2 block text-sm font-semibold">
-                                                        Blacklist {lbEntityLabel} listened in
+                                                        Blacklist {lbEntityLabel} listened
                                                     </label>
                                                     <select
                                                         className={selectClass}
@@ -1414,9 +1416,7 @@ export default function RecoApp() {
                                                         className={inputClass}
                                                         placeholder="Optional ntfy URL..."
                                                         value={activeLbParams.ntfy_url}
-                                                        onChange={(e) =>
-                                                            setActiveLbParams((prev) => ({ ...prev, ntfy_url: e.target.value }))
-                                                        }
+                                                        onChange={(e) => setSharedLbField("ntfy_url", e.target.value)}
                                                     />
                                                 </div>
 
@@ -1426,9 +1426,7 @@ export default function RecoApp() {
                                                         className={inputClass}
                                                         placeholder="Optional ntfy topic..."
                                                         value={activeLbParams.ntfy_topic}
-                                                        onChange={(e) =>
-                                                            setActiveLbParams((prev) => ({ ...prev, ntfy_topic: e.target.value }))
-                                                        }
+                                                        onChange={(e) => setSharedLbField("ntfy_topic", e.target.value)}
                                                     />
                                                 </div>
                                             </div>
