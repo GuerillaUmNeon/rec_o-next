@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 const MAX_REQUESTS = 5;
 const WINDOW_SECONDS = 60;
-const SEARCH_DEBOUNCE_MS = 1000;
+const SEARCH_DEBOUNCE_MS = 350;
 const NUMBER_INPUT_MAX = 50;
 const NUMBER_INPUT_MIN_COUNT = 1;
 
