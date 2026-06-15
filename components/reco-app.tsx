@@ -1,5 +1,5 @@
 "use client";
-
+import { Analytics } from "@vercel/analytics/next"
 import { Oswald, Inter } from "next/font/google";
 import { useEffect, useMemo, useState } from "react";
 
